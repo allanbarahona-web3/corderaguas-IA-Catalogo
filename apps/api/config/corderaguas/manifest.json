@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "productId": "rothenberger-supertronic-2000",
+      "code": "ROT-001",
+      "model": "SUPERTRONIC 2000",
+      "manufacturerReference": "71258 (110 V BSPT); 71259 (110 V NPT); 71256 (230 V BSPT); 71257 (230 V NPT)",
+      "objectKey": "fichas-tecnicas/rothenberger-supertronic-2000.pdf",
+      "sha256": "47659b6f2b5fc1761b59a2abeba758c6ba8e9b2a78eeff9d4636a8d0152c3e91",
+      "pages": [1, 2],
+      "ocrPages": []
+    },
+    {
+      "productId": "rothenberger-hand-roll-groover",
+      "code": "ROT-002",
+      "model": "Hand Roll Groover",
+      "manufacturerReference": "1000000212",
+      "objectKey": "fichas-tecnicas/rothenberger-hand-roll-groover-rogroover-56509.pdf",
+      "sha256": "b2719be5eff77d3dfdbbba1976ee2cb38c8ac0bab99edcad9465997bb28117fc",
+      "pages": [1],
+      "ocrPages": [],
+      "pageSections": { "1": { "start": "Hand roll groover 1–12″", "end": "ROGROOVER 1–6″" } }
+    },
+    {
+      "productId": "rothenberger-rogroover-1-12",
+      "code": "ROT-003",
+      "model": "ROGROOVER 1–12″",
+      "manufacturerReference": "1500001353 (110 V); 1500001351 (230 V EU); 1500001352 (230 V SASO)",
+      "objectKey": "fichas-tecnicas/rothenberger-rogroover-1-12.pdf",
+      "sha256": "d68a3b738d58af0c67839d5fe6943880cf7d2fa81e9558145acecefff8bd876a",
+      "pages": [1],
+      "ocrPages": []
+    },
+    {
+      "productId": "rothenberger-rogroover-portatil-56509",
+      "code": "ROT-004",
+      "model": "ROGROOVER portátil 56509",
+      "manufacturerReference": "56509",
+      "objectKey": "fichas-tecnicas/rothenberger-hand-roll-groover-rogroover-56509.pdf",
+      "sha256": "b2719be5eff77d3dfdbbba1976ee2cb38c8ac0bab99edcad9465997bb28117fc",
+      "pages": [1],
+      "ocrPages": [],
+      "pageSections": { "1": { "start": "ROGROOVER 1–6″" } }
+    }
+  ]
+}

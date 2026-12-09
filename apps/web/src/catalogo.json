@@ -1,0 +1,1854 @@
+{
+  "company": {
+    "name": "Corderaguas",
+    "logo": "https://www.corderaguas.com/wp-content/uploads/2026/09/cropped-Nuevo-Logo-CorderAguas-scaled-1-2048x613.png",
+    "website": "https://www.corderaguas.com/",
+    "phone": "+506 8645 8562",
+    "quoteForm": "https://www.corderaguas.com/solicitud-de-cotizacion/",
+    "whatsapp": "+506 7006 7572",
+    "quoteEmail": "abarahona@corderaguas.com"
+  },
+  "sectors": [
+    {
+      "id": "electromecanica",
+      "name": "Electromecánica y construcción",
+      "audience": "Instaladores, contratistas y obras",
+      "description": "Equipos para preparar tubería, hacer uniones y probar instalaciones. Incluye opciones para proyectos contra incendios, HVAC y gas LP, según el tipo de unión que especifique el proyecto."
+    },
+    {
+      "id": "acueductos",
+      "name": "Acueductos y redes de agua",
+      "audience": "ASADAS, acueductos y operadores",
+      "description": "Medición de consumo, control de presión y nivel, telemetría y localización de fugas en redes de distribución."
+    },
+    {
+      "id": "fontaneria",
+      "name": "Fontanería y destapes",
+      "audience": "Fontaneros y empresas de servicio",
+      "description": "Herramientas para roscar, inspeccionar, desatascar y probar tuberías durante instalaciones y reparaciones."
+    },
+    {
+      "id": "edificios",
+      "name": "Edificios y mantenimiento",
+      "audience": "Condominios y equipos de mantenimiento",
+      "description": "Medición de agua, detección de fugas y herramientas para mantener las instalaciones de un edificio."
+    },
+    {
+      "id": "industria-y-biogas",
+      "name": "Industria, tratamiento y biogás",
+      "audience": "Plantas, operadores y equipos técnicos",
+      "description": "Instrumentación para medir caudal, analizar gases y supervisar procesos de tratamiento, biogás y combustión."
+    },
+    {
+      "id": "ferreterias",
+      "name": "Ferreterías y distribuidores",
+      "audience": "Cadenas, comercios y revendedores",
+      "description": "Herramientas y equipos que podés incorporar a una línea profesional de fontanería e instalación."
+    }
+  ],
+  "products": [
+    {
+      "id": "apator-ultrimis",
+      "brand": "Apator",
+      "model": "Ultrimis",
+      "name": "Medidor de agua Ultrimis",
+      "group": "Medición de agua",
+      "use": "Medición de agua por abonado, unidad o punto de red.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/Ultrimis-cw-Cobre-300x300.png",
+      "verify": "Confirmar la variante, el rango de caudal y el sistema de lectura.",
+      "aliases": "asada asadas abonados contador hidrómetro",
+      "description": "Medidor estático que usa ultrasonido para registrar el volumen y el caudal de agua sin piezas móviles. Apator ofrece versiones para distintos tamaños de tubería y temperaturas, con opciones de lectura remota según la variante.\n\nLa medición ultrasónica W-Sonic funciona sin piezas móviles. La carcasa hermética protege el equipo en cámaras húmedas. El fabricante ofrece variantes para agua fría y caliente y distintos diámetros, que conviene confirmar al cotizar.",
+      "specifications": [
+        [
+          "Tecnología",
+          "Ultrasonido"
+        ],
+        [
+          "Tipo de lectura",
+          "Visual y remota, según la versión"
+        ],
+        [
+          "Aplicación",
+          "Control de consumo en acometidas e instalaciones"
+        ],
+        [
+          "Protección de la carcasa",
+          "IP68 según la ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.apator.com/en/products-and-services/water-and-heat/water-metering/ultrasonic-water-meters",
+        "https://www.corderaguas.com/product/ultrimis/"
+      ],
+      "technicalSheet": "apator-ultrimis.pdf",
+      "sku": "APA-001",
+      "youtubeId": "V0EBybNbWk0",
+      "videoTitle": "Medidor ultrasónico Apator Ultrimis"
+    },
+    {
+      "id": "aseko-air-lf",
+      "brand": "ASEKO",
+      "model": "Air LF",
+      "name": "Analizador de biogás Air LF",
+      "group": "Análisis de gases",
+      "use": "Análisis fijo de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/AIR-LF-GasAnalizer-300x300.png",
+      "verify": "Confirmar gases y configuración.",
+      "aliases": "",
+      "description": "Analizador fijo para seguir la composición de biogás o gas de vertedero desde un punto de muestreo. Usa infrarrojo no dispersivo en la medición de los gases compatibles y permite consultar y registrar los resultados.\n\nEl Air LF reúne el muestreo y el análisis en un equipo de instalación fija. Su carcasa compacta facilita ubicarlo cerca del punto de análisis, en una disposición que prevea la evacuación de condensado.",
+      "specifications": [
+        [
+          "Instalación",
+          "Estacionaria"
+        ],
+        [
+          "Tecnología",
+          "NDIR lineal"
+        ],
+        [
+          "Aplicación",
+          "Plantas de biogás, rellenos sanitarios y operación de digestores"
+        ],
+        [
+          "Dimensiones del equipo",
+          "500 × 300 × 155 mm"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.biogasanalyzers.com/en/air-lf-biogas-analyzer/",
+        "https://www.corderaguas.com/product/air-lf-aseko-analizador-estacionario-biogas/"
+      ],
+      "technicalSheet": "aseko-air-lf.pdf",
+      "sku": "ASE-001"
+    },
+    {
+      "id": "binder-combimass-ga-m",
+      "brand": "Binder",
+      "model": "COMBIMASS GA-m",
+      "name": "COMBIMASS GA-m",
+      "group": "Análisis de gases",
+      "use": "Análisis portátil de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/Combimas-GA-m-300x300.png",
+      "verify": "Confirmar parámetros según la aplicación.",
+      "aliases": "",
+      "description": "Equipo de campo para tomar muestras puntuales en distintos puntos de una planta de biogás. Utiliza una bomba interna para aspirar la muestra y admite sensores infrarrojos y electroquímicos según la configuración.\n\nEste analizador portátil permite llevar la medición a distintos puntos del proceso. La ficha indica que la clase de protección y los sensores dependen de la versión, y especifica las condiciones de humedad y presión para la muestra.",
+      "specifications": [
+        [
+          "Tipo de equipo",
+          "Analizador portátil"
+        ],
+        [
+          "Capacidad",
+          "Hasta siete canales, según la configuración"
+        ],
+        [
+          "Muestreo",
+          "Bomba y microfiltro reemplazable"
+        ],
+        [
+          "Protección disponible",
+          "Hasta IP66, según la versión"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/combimass-ga-m-binder-analizador-portatil-biogas/"
+      ],
+      "technicalSheet": "binder-combimass-ga-m.pdf",
+      "sku": "BIN-001"
+    },
+    {
+      "id": "binder-combimass-ga-s-eco",
+      "brand": "Binder",
+      "model": "COMBIMASS GA-s eco",
+      "name": "COMBIMASS GA-s eco",
+      "group": "Análisis de gases",
+      "use": "Análisis fijo de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/Hidrid_Eco-Binder-removebg-preview-300x300.png",
+      "verify": "Validar la configuración con el responsable técnico.",
+      "aliases": "",
+      "description": "Estación compacta para medir biogás desde un punto fijo. Se monta en pared y reúne el sistema de toma de muestra, la bomba y los módulos de medición en un gabinete de interior.\n\nEl GA-s hybrid eco está pensado para vigilar de forma fija la calidad del gas y el desempeño del filtro de H₂S. El gabinete mural se instala en interior y puede enviar lecturas analógicas al sistema de control de la planta.",
+      "specifications": [
+        [
+          "Instalación",
+          "Gabinete de pared para interior"
+        ],
+        [
+          "Salida",
+          "Señales de 4–20 mA, según la configuración"
+        ],
+        [
+          "Aplicación",
+          "Seguimiento de una instalación de biogás"
+        ],
+        [
+          "Integración",
+          "Hasta tres señales analógicas de 4–20 mA según configuración"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/combimass-ga-s-eco-binder-analizador-estacionario-biogas/"
+      ],
+      "technicalSheet": "binder-combimass-ga-s-eco.pdf",
+      "sku": "BIN-002"
+    },
+    {
+      "id": "binder-combimass-ga-s-premium",
+      "brand": "Binder",
+      "model": "COMBIMASS GA-s premium",
+      "name": "COMBIMASS GA-s premium",
+      "group": "Análisis de gases",
+      "use": "Análisis fijo de biogás con plataforma modular.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/GA-s-hibrido-premium-2-300x300.png",
+      "verify": "Confirmar si aplica el gabinete y la configuración del proyecto.",
+      "aliases": "",
+      "description": "Estación fija que se configura por módulos para analizar diferentes corrientes de gas. El diseño permite adaptar los puntos y secuencias de muestreo y acceder por separado a componentes de servicio como bombas y válvulas.\n\nEl GA-s hybrid premium admite configuraciones de gabinete para distintos entornos. La ficha distingue las condiciones de instalación interior, exterior y las variantes para áreas clasificadas. El acondicionamiento de la muestra se define con la aplicación.",
+      "specifications": [
+        [
+          "Diseño",
+          "Gabinete modular"
+        ],
+        [
+          "Medición",
+          "Cíclica o continua, según el conjunto"
+        ],
+        [
+          "Aplicación",
+          "Plantas con varios puntos de análisis"
+        ],
+        [
+          "Condiciones de muestra",
+          "Configuración de enfriamiento según la temperatura del gas"
+        ]
+      ],
+      "referenceUrls": [
+        "https://bindergroup.info/world/product-areas/combimass-ga-s-hybrid-premium/",
+        "https://www.corderaguas.com/product/combimass-ga-s-premium-binder-analizador-estacionario-biogas/"
+      ],
+      "technicalSheet": "binder-combimass-ga-s-premium.pdf",
+      "sku": "BIN-003"
+    },
+    {
+      "id": "binder-combimass-al100",
+      "brand": "Binder",
+      "model": "COMBIMASS AL100",
+      "name": "COMBIMASS AL100",
+      "group": "Medición de caudal",
+      "use": "Medición de caudal de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/AL-SS-100-300x300.png",
+      "verify": "Confirmar que la variante cotizada corresponde a la ficha.",
+      "aliases": "",
+      "description": "Medidor térmico de caudal másico para gases de proceso, incluido biogás en la configuración correspondiente. Binder ajusta y calibra el transmisor para la composición del gas, el rango de medición y la instalación.\n\nEsta familia COMBIMASS mide el caudal de aire comprimido y gases técnicos. La ficha diferencia la carcasa de aluminio de la variante AL y la de acero inoxidable de la SS, y especifica salidas analógicas aisladas para integrar la medición.",
+      "specifications": [
+        [
+          "Tecnología",
+          "Medición térmica de caudal másico"
+        ],
+        [
+          "Gabinete AL100",
+          "Aluminio"
+        ],
+        [
+          "Pantalla",
+          "Indicador local opcional"
+        ],
+        [
+          "Salida de caudal",
+          "4–20 mA aislada"
+        ]
+      ],
+      "referenceUrls": [
+        "https://bindergroup.info/world/product-areas/combimass-al100/",
+        "https://www.corderaguas.com/product/combimass-al-100-binder-medidor-caudal-biogas/"
+      ],
+      "technicalSheet": "binder-combimass-al100.pdf",
+      "sku": "BIN-004"
+    },
+    {
+      "id": "binder-combimass-eco",
+      "brand": "Binder",
+      "model": "COMBIMASS Eco",
+      "name": "COMBIMASS Eco",
+      "group": "Medición de caudal",
+      "use": "Medición de caudal de gas de proceso o biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/EcoBioPlus-01-300x300.png",
+      "verify": "Confirmar gas, caudal y condiciones de proceso.",
+      "aliases": "",
+      "description": "Transmisor de campo de la familia COMBIMASS para medir el caudal másico de un gas. Procesa la señal del sensor en el equipo y se selecciona según la composición del gas y las condiciones del punto de medición.\n\nEl COMBIMASS eco transmite el caudal mediante una salida analógica aislada y puede configurarse con una salida por pulsos. La ficha distingue las condiciones ambientales y de proceso según la versión del transmisor.",
+      "specifications": [
+        [
+          "Tecnología",
+          "Sensor de caudal térmico"
+        ],
+        [
+          "Instalación",
+          "Punto fijo en la línea de gas"
+        ],
+        [
+          "Aplicación",
+          "Gas de proceso o biogás"
+        ],
+        [
+          "Protección del equipo",
+          "IP65 o IP68, según configuración"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/combimass-eco-binder-medidor-caudal-biogas/"
+      ],
+      "technicalSheet": "binder-combimass-eco.pdf",
+      "sku": "BIN-005"
+    },
+    {
+      "id": "binder-combimass-eco-bio-plus",
+      "brand": "Binder",
+      "model": "COMBIMASS Eco Bio Plus",
+      "name": "COMBIMASS Eco Bio Plus",
+      "group": "Medición de caudal",
+      "use": "Medición de caudal de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "/assets/productos/binder-combimass-eco-bio-plus.webp",
+      "verify": "Ficha de referencia. Confirmar disponibilidad y versión comercial.",
+      "aliases": "",
+      "description": "Versión de la línea COMBIMASS destinada a medir caudal de biogás. La selección del sensor y del punto de instalación depende de las condiciones del gas y de los tramos rectos disponibles en la tubería.\n\nEl eco-bio+ es la variante de la familia orientada a biogás. Ofrece una salida analógica aislada y una salida por pulsos configurable para integrar el equipo con la supervisión del proceso.",
+      "specifications": [
+        [
+          "Tecnología",
+          "Medición térmica de caudal másico"
+        ],
+        [
+          "Aplicación",
+          "Biogás"
+        ],
+        [
+          "Selección",
+          "Composición, humedad, caudal y montaje"
+        ],
+        [
+          "Señal de medición",
+          "4–20 mA y salida por pulsos configurable"
+        ]
+      ],
+      "referenceUrls": [
+        "https://bindergroup.info/europe/wp-content/uploads/sites/12/BIDE-M-D-COMBIMASS-ECO-BIO-PLUS-EN-R09-Datenblatt-COMBIMASS-Eco-Bio-Plus.pdf"
+      ],
+      "technicalSheet": "binder-combimass-eco-bio-plus.pdf",
+      "sku": "BIN-006"
+    },
+    {
+      "id": "binder-combimass-oein",
+      "brand": "Binder",
+      "model": "COMBIMASS OEIN",
+      "name": "COMBIMASS OEIN",
+      "group": "Accesorios de medición",
+      "use": "Unidad de inserción para instrumentación de caudal de gas.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "/assets/productos/binder-combimass-oein.webp",
+      "verify": "Accesorio. Confirmar qué conjunto requiere el proyecto.",
+      "aliases": "",
+      "description": "Conjunto de inserción para el sensor térmico de caudal COMBIMASS. Facilita el retiro del sensor durante una revisión o mantenimiento mediante un dispositivo con válvula de aislamiento.\n\nLa ficha del conjunto de inserción distingue versiones para un sensor de 12 mm con diferentes conexiones de muestreo. Se selecciona según el sensor existente y la conexión que requiera la línea.",
+      "specifications": [
+        [
+          "Tipo",
+          "Accesorio para sensor de inserción"
+        ],
+        [
+          "Familia compatible",
+          "Binder COMBIMASS"
+        ],
+        [
+          "Versiones",
+          "Profundidad de inserción ajustable o fija"
+        ],
+        [
+          "Opciones de muestreo",
+          "Sin toma, acople rápido o conexión con válvula, según variante"
+        ]
+      ],
+      "referenceUrls": [
+        "https://bindergroup.info/Produktbereiche/combimass-einschleusvorrichtung/"
+      ],
+      "technicalSheet": "binder-combimass-oein.pdf",
+      "sku": "BIN-007"
+    },
+    {
+      "id": "csa-xlc-310-410",
+      "brand": "CSA",
+      "model": "XLC 310/410",
+      "name": "Válvula reductora XLC 310/410",
+      "group": "Válvulas y ventosas",
+      "use": "Reducción de presión aguas abajo en redes de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/XLC310-410-T-PN16-25-Gestion-de-Presiones-300x300.png",
+      "verify": "Confirmar la variante, el diámetro, la consigna de presión y el tipo de control.",
+      "aliases": "",
+      "description": "Válvula hidráulica para reducir y controlar la presión a la salida. En la variante XLC 310/410-T, un controlador ajusta la consigna en función del caudal, lo que permite gestionar la presión de una zona de la red con demanda variable.\n\nLa ficha incluye tres rangos de calibración del piloto para distintos valores de presión a la salida. Para seleccionar el diámetro y el piloto se consideran la presión de entrada, la de salida y el caudal de trabajo.",
+      "specifications": [
+        [
+          "Función",
+          "Reducir y estabilizar la presión aguas abajo"
+        ],
+        [
+          "Variante documentada",
+          "XLC 310/410-T"
+        ],
+        [
+          "Clase de presión de esa variante",
+          "PN 16 o PN 25"
+        ],
+        [
+          "Presión máxima de trabajo indicada",
+          "25 bar para la configuración documentada"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/valvula-para-gestion-de-presiones-xlc-310-410-t-pn-16-25/"
+      ],
+      "technicalSheet": "csa-xlc-310-410.pdf",
+      "sku": "CSA-001"
+    },
+    {
+      "id": "csa-vrcd-m",
+      "brand": "CSA",
+      "model": "VRCD-M",
+      "name": "Válvula reductora VRCD-M",
+      "group": "Válvulas y ventosas",
+      "use": "Reducción y estabilización de presión en redes de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/Mod.-VRCD-M-300x300.png",
+      "verify": "Confirmar diámetro, presión y caudal.",
+      "aliases": "",
+      "description": "Reductora con diafragma que mantiene regulada la presión de salida aunque cambien el caudal o la presión de entrada. Se utiliza donde hace falta proteger una zona de la red con una presión de servicio estable.\n\nLa VRCD-M regula directamente a la salida y se ofrece con conexiones bridadas. La ficha indica una presión máxima de entrada de 16 bar y un intervalo de ajuste de salida diferente al de las válvulas pilotadas de la serie XLC.",
+      "specifications": [
+        [
+          "Función",
+          "Reducción y estabilización aguas abajo"
+        ],
+        [
+          "Elemento de regulación",
+          "Diafragma"
+        ],
+        [
+          "Aplicación",
+          "Ramales y zonas de presión"
+        ],
+        [
+          "Ajuste de salida",
+          "De 1,5 a 6 bar, según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/valvula-reductora-estabilizadora-de-presion-aguas-abajo-mod-vrcd-m/"
+      ],
+      "technicalSheet": "csa-vrcd-m.pdf",
+      "sku": "CSA-002"
+    },
+    {
+      "id": "csa-xlc-312-412",
+      "brand": "CSA",
+      "model": "XLC 312/412",
+      "name": "Válvula reductora y sostenedora XLC 312/412",
+      "group": "Válvulas y ventosas",
+      "use": "Reducción y sostenimiento de presión en redes de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/312-412-Reductora-Presion-aguas-abajo-Sostenedora-Presion-aguas-arriba-300x300.png",
+      "verify": "Confirmar el problema de presión y la variante.",
+      "aliases": "",
+      "description": "Válvula hidráulica automática con dos funciones. Reduce la presión hacia la zona que alimenta y sostiene una presión mínima del lado de entrada para proteger el servicio en la red que la abastece.\n\nLa válvula reúne dos funciones: reduce la presión del lado de consumo y mantiene una presión mínima del lado de suministro. La selección requiere conocer las presiones a ambos lados y el caudal que circulará.",
+      "specifications": [
+        [
+          "Salida",
+          "Reducción de presión"
+        ],
+        [
+          "Entrada",
+          "Sostenimiento de presión"
+        ],
+        [
+          "Variante documentada",
+          "XLC 312/412 PN 25"
+        ],
+        [
+          "Presión máxima de trabajo indicada",
+          "25 bar para la configuración documentada"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/en/product/xlc-312-412-pn-25-downstream-pressure-reducing-hydro-valve-and-upstream-support/",
+        "https://www.corderaguas.com/product/valvula-de-reduccion-de-la-presion-aguas-abajo-y-sosten-presion-aguas-arriba-xlc-312-412-pn-25/"
+      ],
+      "technicalSheet": "csa-xlc-312-412.pdf",
+      "sku": "CSA-003"
+    },
+    {
+      "id": "csa-xlc-420",
+      "brand": "CSA",
+      "model": "XLC 420",
+      "name": "Válvula de alivio XLC 420",
+      "group": "Válvulas y ventosas",
+      "use": "Alivio de presión en redes de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/XLC-320-420-Valvula-Alivio-de-Presion-300x300.png",
+      "verify": "Confirmar el diámetro, la presión de apertura y el caudal que se debe descargar.",
+      "aliases": "",
+      "description": "Válvula de alivio para instalar en una derivación de la línea. Abre cuando la presión aguas arriba supera el valor ajustado y descarga el exceso para proteger el sistema.\n\nLa serie XLC 320/420-R responde a la presión aguas arriba. El fabricante ofrece distintos rangos de piloto para ajustar el punto de alivio y pide considerar las presiones y el caudal para evaluar el dimensionamiento.",
+      "specifications": [
+        [
+          "Función",
+          "Alivio de presión aguas arriba"
+        ],
+        [
+          "Montaje",
+          "En derivación"
+        ],
+        [
+          "Variante documentada",
+          "XLC 320/420-R PN 25"
+        ],
+        [
+          "Ajuste",
+          "Pilotos con distintos rangos de calibración"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/valvula-de-alivio-de-la-presion-aguas-arriba-xlc-320-420-r-pn-25/"
+      ],
+      "technicalSheet": "csa-xlc-420.pdf",
+      "sku": "CSA-004",
+      "manufacturerModel": "XLC 320/420-R"
+    },
+    {
+      "id": "csa-xlc-421",
+      "brand": "CSA",
+      "model": "XLC 421",
+      "name": "Válvula anticipadora XLC 421",
+      "group": "Válvulas y ventosas",
+      "use": "Alivio anticipado de ondas de presión.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/XLC-321-421-Antipadora-de-onda-300x300.png",
+      "verify": "Revisar datos de la red antes de seleccionar.",
+      "aliases": "",
+      "description": "Válvula de alivio anticipado para redes expuestas a transitorios de presión, como una línea de bombeo. El circuito piloto responde a una caída de presión inicial y prepara la descarga antes de que llegue la onda de sobrepresión.\n\nLa serie XLC 321/421 está pensada para transitorios en líneas con bombeo. Su piloto de baja presión anticipa la onda que puede seguir a una parada brusca de la bomba, y el conjunto también contempla el alivio por alta presión.",
+      "specifications": [
+        [
+          "Función",
+          "Anticipación y alivio de sobrepresión"
+        ],
+        [
+          "Aplicación habitual",
+          "Impulsiones y estaciones de bombeo"
+        ],
+        [
+          "Familia",
+          "XLC 321/421"
+        ],
+        [
+          "Configuración hidráulica",
+          "Pilotos de baja y alta presión"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/en/product/xlc-321-421-pn-16-25-overflow-and-water-hammer-anticipator-hydrovalve/",
+        "https://www.corderaguas.com/product/valvula-de-alivio-de-presion-anticipadora-de-onda-xlc-321-421-pn-16-25/"
+      ],
+      "technicalSheet": "csa-xlc-421.pdf",
+      "sku": "CSA-005",
+      "manufacturerModel": "XLC 321/421"
+    },
+    {
+      "id": "csa-xlc-430",
+      "brand": "CSA",
+      "model": "XLC 430",
+      "name": "Válvula limitadora de caudal XLC 430",
+      "group": "Válvulas y ventosas",
+      "use": "Limitación de caudal en redes de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/XLC-330-430-Valvula-automatica-limitadora-de-caudal-300x300.png",
+      "verify": "Confirmar caudal y condiciones de la línea.",
+      "aliases": "",
+      "description": "Válvula hidráulica que modula el paso para limitar el caudal a una consigna ajustada, aun cuando varía la presión. Sirve en ramales o puntos de entrega donde interesa controlar el caudal máximo.\n\nLa serie XLC 330/430 regula automáticamente el paso para limitar el caudal al valor seleccionado. La ficha indica una presión mínima de operación y ofrece opciones de señal para supervisar la posición de la válvula.",
+      "specifications": [
+        [
+          "Variable controlada",
+          "Caudal"
+        ],
+        [
+          "Tipo",
+          "Válvula automática de globo"
+        ],
+        [
+          "Variante documentada",
+          "XLC 330/430 PN 25"
+        ],
+        [
+          "Presión mínima indicada",
+          "1,2 bar según la ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/xlc-330-430-pn-25-valvula-automatica-limitadora-de-caudal/"
+      ],
+      "technicalSheet": "csa-xlc-430.pdf",
+      "sku": "CSA-006",
+      "manufacturerModel": "XLC 330/430"
+    },
+    {
+      "id": "csa-gemina",
+      "brand": "CSA",
+      "model": "Gemina",
+      "name": "Válvula anti-golpe de ariete Gemina",
+      "group": "Válvulas y ventosas",
+      "use": "Alivio rápido de presión y protección hidráulica.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/ValvulaGemina-removebg-300x300.png",
+      "verify": "Revisar el evento de presión y la aplicación.",
+      "aliases": "",
+      "description": "Válvula de alivio de acción rápida que abre ante picos de presión. Está diseñada para reducir el impacto de sobrepresiones transitorias en conducciones hidráulicas.\n\nLa Gemina actúa cuando la presión de la red supera el ajuste, descargando agua por su salida bridada. El fabricante ofrece diferentes resortes para seleccionar el intervalo de apertura.",
+      "specifications": [
+        [
+          "Función",
+          "Alivio rápido ante sobrepresión"
+        ],
+        [
+          "Aplicación",
+          "Protección hidráulica contra golpe de ariete"
+        ],
+        [
+          "Ajuste",
+          "Consigna según la instalación"
+        ],
+        [
+          "Salida y ajuste",
+          "Salida bridada y resorte según el rango de presión"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/wp-content/uploads/2024/12/Direct-acting-valves.pdf",
+        "https://www.corderaguas.com/product/mod-gemina-valvula-de-alivio-anti-golpe-de-ariete/"
+      ],
+      "technicalSheet": "csa-gemina.pdf",
+      "sku": "CSA-007"
+    },
+    {
+      "id": "csa-argo",
+      "brand": "CSA",
+      "model": "ARGO",
+      "name": "Ventosa combinada ARGO",
+      "group": "Válvulas y ventosas",
+      "use": "Ventosa para gestión de aire en redes de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/Valvula_purga_aire2-300x300.png",
+      "verify": "Confirmar aplicación, diámetro y presión.",
+      "aliases": "",
+      "description": "Ventosa automática combinada. Expulsa el aire desplazado cuando se llena la tubería, admite aire cuando se vacía y libera bolsas de aire acumuladas durante el servicio.\n\nLa ventosa ARGO evacúa aire al llenar la línea, admite aire al vaciarla y purga las bolsas que se forman con la red en servicio. La carcasa es de polipropileno reforzado y la ficha la destina a agua limpia y riego.",
+      "specifications": [
+        [
+          "Funciones",
+          "Expulsión, admisión y purga de aire"
+        ],
+        [
+          "Aplicación documentada",
+          "Agua tratada y riego"
+        ],
+        [
+          "Montaje",
+          "Punto de la red definido por el diseño hidráulico"
+        ],
+        [
+          "Entradas disponibles",
+          "DN25 y DN50, con rosca BSPT o NPT según variante"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/wp-content/uploads/2024/12/Water-air-valves.pdf",
+        "https://www.corderaguas.com/product/argo-ventosa-combinada-1/"
+      ],
+      "technicalSheet": "csa-argo.pdf",
+      "sku": "CSA-008"
+    },
+    {
+      "id": "csa-fox-3f-rfp",
+      "brand": "CSA",
+      "model": "FOX 3F RFP",
+      "name": "Ventosa trifuncional FOX 3F RFP",
+      "group": "Válvulas y ventosas",
+      "use": "Ventosa trifuncional de cierre lento.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/VentosaTrifuncional-removedbg-300x300.png",
+      "verify": "Confirmar aplicación, diámetro y presión.",
+      "aliases": "",
+      "description": "Ventosa trifuncional que administra el aire durante el llenado, el vaciado y el servicio de la tubería. Su mecanismo RFP limita la expulsión cuando el aire sale a alta velocidad, para reducir el cierre brusco.\n\nLa FOX 3F RFP controla la velocidad de salida del aire durante el llenado. También admite aire durante el vaciado y permite la purga en servicio. La presión admisible cambia según el diámetro y la clase de la ventosa.",
+      "specifications": [
+        [
+          "Tipo",
+          "Ventosa combinada de cierre lento"
+        ],
+        [
+          "Mecanismo",
+          "RFP, limitación de la descarga de aire"
+        ],
+        [
+          "Aplicación",
+          "Redes de agua presurizadas"
+        ],
+        [
+          "Presión mínima indicada",
+          "0,2 bar en la configuración documentada"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/wp-content/uploads/2025/09/FOX-3F-RFP-SPA-1.pdf",
+        "https://www.corderaguas.com/product/ventosa-trifuncional-cierre-lento-mod-fox-3f-rfp/"
+      ],
+      "technicalSheet": "csa-fox-3f-rfp.pdf",
+      "sku": "CSA-009"
+    },
+    {
+      "id": "csa-xlc-360",
+      "brand": "CSA",
+      "model": "XLC 360",
+      "name": "Válvula de control de nivel XLC 360",
+      "group": "Válvulas y ventosas",
+      "use": "Control de nivel de tanques y depósitos.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/360-460-MCP-PN-16-Control-de-Nivel-Proporcional-300x300.png",
+      "verify": "Confirmar variante de control y condiciones del tanque.",
+      "aliases": "",
+      "description": "Válvula de llenado que modula el paso de agua para mantener un nivel fijo en un depósito. Un piloto con flotador responde a los cambios de nivel y ajusta la entrada conforme cambia el consumo.\n\nLa serie XLC 360/460-MCP modula el suministro para mantener un nivel fijo. La ficha indica que el piloto necesita una presión mínima para operar y que la configuración se selecciona según el tanque y la alimentación.",
+      "specifications": [
+        [
+          "Control",
+          "Nivel proporcional con consigna fija"
+        ],
+        [
+          "Elemento de control",
+          "Piloto con flotador"
+        ],
+        [
+          "Variante documentada",
+          "XLC 360/460-MCP PN 16"
+        ],
+        [
+          "Presión mínima en el piloto",
+          "0,6 bar según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/valvula-de-control-de-nivel-proporcional-nivel-fijo-xlc-360-460-mcp-pn-16/"
+      ],
+      "technicalSheet": "csa-xlc-360.pdf",
+      "sku": "CSA-010",
+      "manufacturerModel": "XLC 360/460-MCP"
+    },
+    {
+      "id": "csa-flotador-binivel",
+      "brand": "CSA",
+      "model": "Flotador binivel",
+      "name": "Flotador binivel",
+      "group": "Válvulas y ventosas",
+      "use": "Control de nivel en depósitos de agua.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "/assets/productos/csa-flotador-binivel.webp",
+      "verify": "Confirmar el rango de niveles, el montaje del flotador y la válvula de control compatible.",
+      "aliases": "",
+      "description": "El Rotoway de CSA es un piloto de flotador vertical de tres vías para controlar el llenado de un depósito entre un nivel mínimo y uno máximo. Acciona la apertura al bajar el nivel y el cierre al alcanzar el punto superior, con ambos puntos ajustables.\n\nEl Rotoway de tres vías acciona una válvula de control CSA XLC al alcanzar los niveles definidos en el depósito. La ficha describe un conjunto de montaje superior para agua tratada.",
+      "specifications": [
+        [
+          "Modelo documentado",
+          "CSA Rotoway"
+        ],
+        [
+          "Tipo",
+          "Piloto vertical de tres vías"
+        ],
+        [
+          "Configuración",
+          "Niveles mínimo y máximo ajustables"
+        ],
+        [
+          "Presión de diseño indicada",
+          "16 bar según ficha del conjunto"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/wp-content/uploads/2024/12/Valvole-automatiche-di-controllo-v2-ENG.pdf#page=52"
+      ],
+      "technicalSheet": "csa-flotador-binivel.pdf",
+      "sku": "CSA-011",
+      "manufacturerModel": "Rotoway"
+    },
+    {
+      "id": "csa-scf-rfp",
+      "brand": "CSA",
+      "model": "SCF-RFP",
+      "name": "Ventosa para aguas residuales SCF-RFP",
+      "group": "Válvulas y ventosas",
+      "use": "Gestión de aire en tuberías de aguas residuales.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/SFC-2-Pollici-Scaled-removedBG-300x300.png",
+      "verify": "Confirmar que la aplicación es de aguas residuales.",
+      "aliases": "",
+      "description": "Ventosa combinada diseñada para conducciones de aguas residuales a presión. Admite y evacua aire según la fase de operación e integra un mecanismo que limita la salida de aire durante el llenado rápido.\n\nLa SCF 2″ RFP está diseñada para redes de aguas residuales. Su mecanismo controla la salida de aire al llenar la tubería, permite la entrada de aire al vaciarla y purga bolsas durante el funcionamiento.",
+      "specifications": [
+        [
+          "Medio",
+          "Aguas residuales"
+        ],
+        [
+          "Funciones",
+          "Admisión, expulsión y purga de aire"
+        ],
+        [
+          "Mecanismo",
+          "RFP contra cierre brusco"
+        ],
+        [
+          "Presión máxima indicada",
+          "16 bar para la versión documentada"
+        ]
+      ],
+      "referenceUrls": [
+        "https://csasrl.it/en/product/scf-rfp-three-function-automatic-vent-with-quick-fill-prevention-mechanism-for-wastewater/",
+        "https://www.corderaguas.com/product/scf-rfp-2%e2%80%b3-ventosa-combinada-con-mecanismo-de-prevencion-de-llenado-rapido-para-aguas-residuales/"
+      ],
+      "technicalSheet": "csa-scf-rfp.pdf",
+      "sku": "CSA-012"
+    },
+    {
+      "id": "mru-optimax",
+      "brand": "MRU",
+      "model": "OptimaX",
+      "name": "OptimaX",
+      "group": "Análisis de gases",
+      "use": "Medición portátil de composición de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/Analisador-Optimax-MRU-300x300.png",
+      "verify": "Confirmar gases y modalidad de medición.",
+      "aliases": "",
+      "description": "Analizador portátil para comprobaciones de biogás en campo. Permite revisar la composición de una corriente y comparar lecturas en digestores, plantas de biometano o rellenos sanitarios.\n\nEl OptimaX combina medición de campo y registro de lecturas. La ficha describe una pantalla a color y opciones como memoria SD, USB y comunicación inalámbrica para guardar o transferir datos.",
+      "specifications": [
+        [
+          "Tipo",
+          "Analizador portátil"
+        ],
+        [
+          "Gases",
+          "CH₄, CO₂, O₂ y H₂S, entre otros según los sensores"
+        ],
+        [
+          "Uso",
+          "Mediciones puntuales y diagnóstico de proceso"
+        ],
+        [
+          "Autonomía indicada",
+          "Al menos 15 h de funcionamiento continuo según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/optimax-mru-analizador-portatil-biogas/"
+      ],
+      "technicalSheet": "mru-optimax.pdf",
+      "sku": "MRU-001"
+    },
+    {
+      "id": "mru-swg-100",
+      "brand": "MRU",
+      "model": "SWG 100",
+      "name": "SWG 100",
+      "group": "Análisis de gases",
+      "use": "Análisis continuo de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/SWG100Biogas-02-300x300.png",
+      "verify": "Confirmar gas y requisitos de integración.",
+      "aliases": "",
+      "description": "Sistema instalado de forma fija para seguir la composición del biogás de manera continua. Facilita el seguimiento de tendencias y la integración de las lecturas en la operación de la planta.\n\nEl SWG100 BIOGAS puede vigilar varios puntos mediante muestreo por turnos, según la configuración. El analizador cuenta con opciones de comunicación y señales para integrar datos y alarmas a la supervisión de planta.",
+      "specifications": [
+        [
+          "Medición",
+          "Continua"
+        ],
+        [
+          "Gases habituales",
+          "CH₄, CO₂, O₂ y H₂S, según el conjunto"
+        ],
+        [
+          "Aplicación",
+          "Seguimiento de producción y tratamiento de biogás"
+        ],
+        [
+          "Integración disponible",
+          "Ethernet, RS485 y salidas de 4–20 mA según configuración"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.mru.eu/en/products/detail/swg-100-biogas/",
+        "https://www.corderaguas.com/product/swg-100-mru-analizador-estacionario-biogas/"
+      ],
+      "technicalSheet": "mru-swg-100.pdf",
+      "sku": "MRU-002",
+      "manufacturerModel": "SWG 100 Biogas"
+    },
+    {
+      "id": "mru-swg-100-biocompact",
+      "brand": "MRU",
+      "model": "SWG 100 Biocompact",
+      "name": "SWG 100 Biocompact",
+      "group": "Análisis de gases",
+      "use": "Análisis fijo de biogás.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/SWG100Biogas-300x300.png",
+      "verify": "Confirmar configuración y aplicación.",
+      "aliases": "",
+      "description": "Analizador fijo que toma muestras de biogás por ciclos. Puede configurarse para alternar entre puntos de muestreo desde una misma estación y acondicionar el gas antes de medirlo.\n\nEl BIOcompact realiza mediciones discontinuas de biogás y gas de vertedero. El equipo puede integrarse mediante señales analógicas y relevadores de alarma, según el conjunto instalado.",
+      "specifications": [
+        [
+          "Medición",
+          "Discontinua o cíclica"
+        ],
+        [
+          "Puntos de muestreo",
+          "Hasta dos, según la configuración"
+        ],
+        [
+          "Aplicación",
+          "Seguimiento periódico de biogás"
+        ],
+        [
+          "Protección del gabinete",
+          "IP54 según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.mru.eu/en/products/detail/swg-100-biocompact/",
+        "https://www.corderaguas.com/product/swg-100-biocompact-mru-analizador-estacionario-biogas/"
+      ],
+      "technicalSheet": "mru-swg-100-biocompact.pdf",
+      "sku": "MRU-003"
+    },
+    {
+      "id": "mru-gd400-gd500",
+      "brand": "MRU",
+      "model": "GD400 / GD500",
+      "name": "Detector multigás GD400 / GD500",
+      "group": "Análisis de gases",
+      "use": "Detección de gases o refrigerantes con el sensor correspondiente.",
+      "sectors": [
+        "electromecanica",
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2026/01/400GD-500GD-300x300.png",
+      "verify": "Validar sensor y certificación antes de ofrecerlo para gas LP o HVAC.",
+      "aliases": " HVAC electromecánica gas LP",
+      "description": "Instrumentos portátiles con sensores intercambiables para distintas tareas de medición. El sensor elegido define si el equipo mide gases, refrigerantes u otras variables ambientales.\n\nLa familia GD400/GD500 utiliza cabezales intercambiables para adaptar el instrumento a tareas distintas. La documentación muestra, entre otras opciones, cabezales para detección de gases, refrigerantes y medición de condiciones ambientales.",
+      "specifications": [
+        [
+          "Sensores",
+          "Intercambiables con reconocimiento automático"
+        ],
+        [
+          "Aplicaciones",
+          "Revisión de gases, refrigerantes o ambiente según el sensor"
+        ],
+        [
+          "Modelos",
+          "GD400 y GD500"
+        ],
+        [
+          "Selección del cabezal",
+          "Confirmar el gas objetivo y el sensor compatible"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/detector-multi-gas-gd400-gd-500/"
+      ],
+      "technicalSheet": "mru-gd400-gd500.pdf",
+      "sku": "MRU-004"
+    },
+    {
+      "id": "mru-ampro-plus",
+      "brand": "MRU",
+      "model": "AMPRO PLUS",
+      "name": "AMPRO PLUS",
+      "group": "Análisis de gases",
+      "use": "Análisis portátil de gases de combustión.",
+      "sectors": [
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/AMPRO-plus-Analyzer-300x300.png",
+      "verify": "Confirmar combustible, mediciones y configuración.",
+      "aliases": "",
+      "description": "Analizador portátil para evaluar gases de combustión en calderas, chimeneas y equipos industriales. Registra las concentraciones de los gases configurados junto con variables como temperatura y presión.\n\nEl AMPRO Plus permite analizar gases y evaluar variables de combustión como temperatura y presión diferencial. La ficha distingue sondas para distintos rangos y documenta comunicación Bluetooth para transferir resultados.",
+      "specifications": [
+        [
+          "Tipo",
+          "Analizador portátil de combustión"
+        ],
+        [
+          "Capacidad",
+          "Hasta siete gases, según la configuración"
+        ],
+        [
+          "Datos",
+          "Transferencia por Bluetooth, WLAN o USB según la versión"
+        ],
+        [
+          "Variables complementarias",
+          "Temperatura y presión diferencial, según accesorios"
+        ]
+      ],
+      "referenceUrls": [
+        "https://mru-instruments.com/product/ampro-plus-combustion-emission-analyzer/",
+        "https://www.corderaguas.com/product/ampro-plus-mru-analizador-portatil-gas-de-combustion/"
+      ],
+      "technicalSheet": "mru-ampro-plus.pdf",
+      "sku": "MRU-005"
+    },
+    {
+      "id": "orionis-rtu-delta6",
+      "brand": "Orionis",
+      "model": "RTU Delta6",
+      "name": "Unidad de telemetría RTU Delta6",
+      "group": "Telemetría",
+      "use": "Telemetría y control de variables en redes y depósitos.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/RTU-DataLoger-NegroLateral-1-300x300.png",
+      "verify": "Confirmar sensores, cobertura e integración.",
+      "aliases": "",
+      "description": "Unidad de telemetría y control que reúne lecturas de nivel, presión y caudal en redes de agua. Registra las variables recibidas y las envía al sistema de monitoreo mediante la conectividad disponible.\n\nEl manual de puesta en servicio muestra que la unidad tiene tres indicadores frontales para revisar su estado. Documenta el manejo mediante un imán y la activación de Bluetooth durante la configuración en campo.",
+      "specifications": [
+        [
+          "Variables",
+          "Nivel, presión y caudal según los sensores"
+        ],
+        [
+          "Funciones",
+          "Registro, transmisión y control"
+        ],
+        [
+          "Comunicaciones",
+          "Celular o satelital, según el conjunto"
+        ],
+        [
+          "Indicadores frontales",
+          "Tres LED de estado"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/rtu-delta6-unidad-de-telemetria-y-control/"
+      ],
+      "technicalSheet": "orionis-rtu-delta6.pdf",
+      "sku": "ORI-001"
+    },
+    {
+      "id": "orionis-detecta-pf",
+      "brand": "Orionis",
+      "model": "Detecta-PF",
+      "name": "Detecta-PF",
+      "group": "Telemetría",
+      "use": "Registro y telemetría para sectorización de redes.",
+      "sectors": [
+        "electromecanica",
+        "acueductos"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/Detecta-pf-01-300x300.png",
+      "verify": "Confirmar variables, señales y conectividad.",
+      "aliases": "",
+      "description": "Equipo de telemetría orientado al seguimiento de presión y caudal en sectores de una red de agua. Registra estas variables en campo y permite transmitirlas a un sistema de supervisión, como SCADA.\n\nEl detecta-PF forma parte de la familia de registradores de Orionis para telemetría y sectorización. La ficha describe configuraciones con sondas de presión y conexiones a equipos de caudal. La selección depende de las magnitudes que se quieran registrar.",
+      "specifications": [
+        [
+          "Variables",
+          "Presión y caudal"
+        ],
+        [
+          "Aplicación",
+          "Sectorización y supervisión hidráulica"
+        ],
+        [
+          "Alimentación",
+          "Batería o solar, según la configuración"
+        ],
+        [
+          "Condiciones de instalación",
+          "Protección IP68+ indicada para la familia"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/detecta-pf/"
+      ],
+      "technicalSheet": "orionis-detecta-pf.pdf",
+      "sku": "ORI-002"
+    },
+    {
+      "id": "orionis-sondas-detecta-lx",
+      "brand": "Orionis",
+      "model": "Sondas detecta-LX",
+      "name": "Sondas detecta-LX",
+      "group": "Telemetría",
+      "use": "Monitoreo de nivel en pozos, tanques y depósitos.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "edificios",
+        "industria-y-biogas"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/Sondas-Detecta-300x300.png",
+      "verify": "Confirmar rango, fluido y conexión a telemetría.",
+      "aliases": "",
+      "description": "Sondas de nivel para pozos, tanques y depósitos. La familia ofrece variantes para distintos medios y alturas de columna de agua, que se eligen según el punto de medida y la unidad de telemetría.\n\nLa documentación de la familia incluye sondas para monitorear nivel freático en pozos, piezómetros y presas. Para la variante LD documenta cuerpo de acero inoxidable y señal de dos hilos para llevar la lectura al registrador.",
+      "specifications": [
+        [
+          "Medición",
+          "Nivel de líquido"
+        ],
+        [
+          "Familia documentada",
+          "Sondas Orionis Detecta"
+        ],
+        [
+          "Selección",
+          "Rango de nivel, fluido y señal de salida"
+        ],
+        [
+          "Salida de la variante LD",
+          "4–20 mA de dos hilos"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/sondas-orionis-detecta/"
+      ],
+      "technicalSheet": "orionis-sondas-detecta-lx.pdf",
+      "sku": "ORI-003"
+    },
+    {
+      "id": "rothenberger-supertronic-2000",
+      "brand": "ROTHENBERGER",
+      "model": "SUPERTRONIC 2000",
+      "name": "Roscadora SUPERTRONIC 2000",
+      "group": "Roscado",
+      "use": "Roscado portátil de tubería de acero.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/SuperTronic2000-1-removebg.png",
+      "verify": "Confirmar diámetro, NPT/BSPT, voltaje y cabezales.",
+      "aliases": "roscar rosca roscado tarraja tarrajas peines terraja HVAC electromecánica gas LP",
+      "description": "Roscadora eléctrica portátil para preparar extremos roscados de tubería de acero. Trabaja con cabezales intercambiables y cuenta con avance y retroceso para retirar el cabezal al terminar.\n\nLa supertronic es una roscadora eléctrica portátil para preparar extremos roscados de tubería. La ficha presenta diferentes conjuntos y distingue los cabezales de roscado y el adaptador según la configuración solicitada.",
+      "specifications": [
+        [
+          "Material documentado",
+          "Acero conforme a EN 10255 M-H"
+        ],
+        [
+          "Rango documentado",
+          "R ¼″ a R 2″ en configuración BSPT"
+        ],
+        [
+          "Consumibles",
+          "Peines de roscar y aceite de corte según el cabezal"
+        ],
+        [
+          "Capacidad nominal",
+          "De ¼″ a 2″ según los cabezales seleccionados"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/roscadora-supertronic-2000/"
+      ],
+      "technicalSheet": "rothenberger-supertronic-2000.pdf",
+      "sku": "ROT-001",
+      "manufacturerReference": "71258 (110 V BSPT) · 71259 (110 V NPT) · 71256 (230 V BSPT) · 71257 (230 V NPT)"
+    },
+    {
+      "id": "rothenberger-hand-roll-groover",
+      "brand": "ROTHENBERGER",
+      "model": "Hand Roll Groover",
+      "name": "Ranuradora manual Hand Roll Groover",
+      "group": "Ranurado",
+      "use": "Ranurado manual para preparación de tubería en obra.",
+      "sectors": [
+        "electromecanica",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/Ranuradora-Manual-1.png",
+      "verify": "Confirmar diámetro, espesor y juego de rodillos.",
+      "aliases": "ranurar ranurado contra incendios incendio protección uniones ranuradas",
+      "description": "Ranuradora manual de rodillos para formar la ranura exterior que recibe un acople mecánico. Su tamaño permite preparar tubería de acero en obra, incluso en tramos montados cuando hay acceso para operar la herramienta.\n\nLa ranuradora manual de la ficha prepara ranuras en tubería de acero ya instalada, tanto de pared delgada como estándar. El conjunto de rodillos se selecciona según el diámetro y las características del tubo.",
+      "specifications": [
+        [
+          "Accionamiento",
+          "Manual"
+        ],
+        [
+          "Rango documentado",
+          "1″ a 12″ según diámetro y espesor"
+        ],
+        [
+          "Aplicación",
+          "Uniones ranuradas en redes de rociadores e instalaciones"
+        ],
+        [
+          "Área de trabajo documentada",
+          "De 1″ a 12″, según rodillos y tubería"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/hand-roll-groover-1-12%E2%80%B3/"
+      ],
+      "technicalSheet": "rothenberger-hand-roll-groover-rogroover-56509.pdf",
+      "sku": "ROT-002",
+      "manufacturerReference": "1000000212"
+    },
+    {
+      "id": "rothenberger-rogroover-1-12",
+      "brand": "ROTHENBERGER",
+      "model": "ROGROOVER 1–12″",
+      "name": "Ranuradora ROGROOVER 1–12″",
+      "group": "Ranurado",
+      "use": "Ranurado electrohidráulico para trabajo repetido.",
+      "sectors": [
+        "electromecanica",
+        "industria-y-biogas",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/Rogroover-1-removebg.png",
+      "verify": "Confirmar diámetro, espesor y voltaje.",
+      "aliases": "ranurar ranurado contra incendios incendio protección uniones ranuradas",
+      "description": "Ranuradora electrohidráulica para series de tubos de acero. Usa rodillos de presión ajustables para formar la ranura exterior donde se monta el acople.\n\nLa ranuradora electrohidráulica ajusta los rodillos para preparar tubos de acero de varios diámetros. La ficha indica un intervalo de espesor de pared y describe el ajuste de los rodillos sin herramientas.",
+      "specifications": [
+        [
+          "Accionamiento",
+          "Electrohidráulico"
+        ],
+        [
+          "Rango documentado",
+          "1″ a 12″"
+        ],
+        [
+          "Espesor documentado",
+          "Hasta 10 mm según tamaño y rodillos"
+        ],
+        [
+          "Espesor de pared indicado",
+          "3 a 10 mm según ficha y tubería"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/ranuradora-rogroover-1-12%E2%80%B3/"
+      ],
+      "technicalSheet": "rothenberger-rogroover-1-12.pdf",
+      "sku": "ROT-003",
+      "manufacturerReference": "1500001353 (110 V) · 1500001351 (230 V, UE) · 1500001352 (230 V, SASO)"
+    },
+    {
+      "id": "rothenberger-rogroover-portatil-56509",
+      "brand": "ROTHENBERGER",
+      "model": "ROGROOVER portátil 56509",
+      "name": "Ranuradora portátil ROGROOVER 56509",
+      "group": "Ranurado",
+      "use": "Accesorio portátil de ranurado para una unidad motriz compatible.",
+      "sectors": [
+        "electromecanica",
+        "ferreterias"
+      ],
+      "photo": "/assets/productos/rothenberger-rogroover-portatil-56509.webp",
+      "verify": "Confirmar el diámetro, los rodillos y el sistema de accionamiento. La unidad motriz se selecciona aparte según el conjunto.",
+      "aliases": "ranurar ranurado contra incendios incendio protección uniones ranuradas",
+      "description": "Accesorio ROGROOVER referencia 56509 para ranurar tubos de acero con rodillos. Sirve para preparar uniones mecánicas en diámetros menores que los cubiertos por la ranuradora electrohidráulica de 1″ a 12″.\n\nLa referencia 56509 corresponde al rogroover portátil configurado para la Supertronic 2000. La ficha distingue otros códigos para máquinas diferentes, por lo que conviene confirmar la referencia de la roscadora al pedirlo.",
+      "specifications": [
+        [
+          "Rango estándar documentado",
+          "2″ a 6″"
+        ],
+        [
+          "Ampliación opcional",
+          "1″ a 1½″"
+        ],
+        [
+          "Accionamiento",
+          "Manual o con unidad motriz compatible, según el conjunto"
+        ],
+        [
+          "Compatibilidad de la referencia",
+          "Supertronic 2000 para el código 56509"
+        ]
+      ],
+      "referenceUrls": [
+        "https://rothenberger.com/us-en/products/stationary-roll-grooving-of-1-6-inches/rogroover-f-supertronic-2000-56509"
+      ],
+      "technicalSheet": "rothenberger-hand-roll-groover-rogroover-56509.pdf",
+      "sku": "ROT-004",
+      "manufacturerReference": "56509"
+    },
+    {
+      "id": "rothenberger-banco-tripode-70752",
+      "brand": "ROTHENBERGER",
+      "model": "Banco trípode 70752",
+      "name": "Banco trípode 70752",
+      "group": "Bancos de trabajo",
+      "use": "Sujeción de tubería para trabajo en obra.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/TripodeUniConCadena-300x300.png",
+      "verify": "Confirmar la referencia disponible y si el conjunto incluye mordaza de cadena.",
+      "aliases": "banco trípode cadena tornillo prensa HVAC electromecánica gas LP",
+      "description": "Banco de trabajo plegable que estabiliza la tubería y da apoyo a herramientas durante la instalación. La familia cuenta con variantes con o sin mordaza de cadena.\n\nEl banco trípode proporciona apoyo al manipular y preparar tubería en el sitio de trabajo. La ficha diferencia los bancos con y sin prensa de cadena y también muestra opciones con prensa para tubo.",
+      "specifications": [
+        [
+          "Estructura",
+          "Trípode plegable"
+        ],
+        [
+          "Aplicación",
+          "Sujeción y apoyo durante la preparación de tubería"
+        ],
+        [
+          "Configuración",
+          "Verificar mordaza y capacidad de sujeción"
+        ],
+        [
+          "Configuración",
+          "Confirmar elementos de sujeción incluidos con la referencia 70752"
+        ]
+      ],
+      "referenceUrls": [
+        "https://rothenberger.com/rs-en/products/workbenches/tripod-uni-workbench-70752",
+        "https://www.corderaguas.com/product/tripod-uni-workbench/"
+      ],
+      "technicalSheet": "rothenberger-banco-tripode-70752.pdf",
+      "sku": "ROT-005",
+      "manufacturerReference": "70752"
+    },
+    {
+      "id": "rothenberger-rocam-mini-hd",
+      "brand": "ROTHENBERGER",
+      "model": "ROCAM Mini HD",
+      "name": "Cámara de inspección ROCAM Mini HD",
+      "group": "Inspección y destape",
+      "use": "Inspección visual en tuberías y desagües.",
+      "sectors": [
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/ROCAM-1-300x300.png",
+      "verify": "Confirmar la versión de cámara, el diámetro de la tubería y la longitud de inspección.",
+      "aliases": "inspección cámara drenaje",
+      "description": "Cámara para inspeccionar por dentro desagües y tuberías y ubicar obstrucciones o daños visibles. La unidad de pantalla se combina con un carrete de cámara para alcanzar puntos alejados del acceso.\n\nEl módulo 25/22 HD incorpora una cámara de inspección para tubería y un cable diseñado para avanzar a través de curvas. La ficha documenta conexión de auriculares por Bluetooth para añadir notas de voz.",
+      "specifications": [
+        [
+          "Pantalla",
+          "Táctil Full HD de 7″"
+        ],
+        [
+          "Carrete documentado",
+          "25/22 HD, hasta 22 m"
+        ],
+        [
+          "Rango documentado para ese conjunto",
+          "Tuberías de 40 a 110 mm"
+        ],
+        [
+          "Diámetro de tubería indicado",
+          "40 a 110 mm según la ficha del módulo"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/rocam-mini-hd/"
+      ],
+      "technicalSheet": "rothenberger-rocam-mini-hd.pdf",
+      "sku": "ROT-006",
+      "manufacturerReference": "1000004127 (AMPShare, kit UE) · 1000003922 (CAS, kit UE)"
+    },
+    {
+      "id": "rothenberger-rodrum-s",
+      "brand": "ROTHENBERGER",
+      "model": "RODRUM S",
+      "name": "Desatascadora RODRUM S",
+      "group": "Inspección y destape",
+      "use": "Destape mecánico de tuberías.",
+      "sectors": [
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/RODRUMS-300x300.png",
+      "verify": "Confirmar variante, espiral y diámetro de tubería.",
+      "aliases": "desatascar destapar destape drenaje",
+      "description": "Desatascadora compacta de tambor que acciona una espiral dentro de la tubería para retirar obstrucciones. El tambor desmontable facilita el transporte y permite adaptar el equipo a diferentes servicios.\n\nLa RODRUM S utiliza un tambor con avance automático de la espiral. La ficha distingue espirales para distintas intervenciones y permite elegir el conjunto según la tubería que se necesita limpiar.",
+      "specifications": [
+        [
+          "Sistema",
+          "Tambor y espiral"
+        ],
+        [
+          "Rango documentado",
+          "Tuberías de 40 a 100 mm, según el conjunto"
+        ],
+        [
+          "Aplicación",
+          "Limpieza de desagües interiores"
+        ],
+        [
+          "Espirales documentadas",
+          "Diámetros de 10 y 13 mm"
+        ]
+      ],
+      "referenceUrls": [
+        "https://rothenberger.com/rs-en/products/pipe-cleaning-machines/rodrum-s-13-including-16-mm-tool-set-1000001257",
+        "https://www.corderaguas.com/product/rodrum-s/"
+      ],
+      "technicalSheet": "rothenberger-rodrum-s.pdf",
+      "sku": "ROT-007",
+      "manufacturerReference": "1000001256 (S 10) · 1000001257 (S 13 con herramientas)"
+    },
+    {
+      "id": "rothenberger-ropump-super-plus",
+      "brand": "ROTHENBERGER",
+      "model": "ROPUMP SUPER PLUS",
+      "name": "Desatascador manual ROPUMP SUPER PLUS",
+      "group": "Inspección y destape",
+      "use": "Herramienta de destape para servicios de fontanería.",
+      "sectors": [
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/RopumpSuperPlus-300x300.png",
+      "verify": "Elegir según la instalación y la obstrucción.",
+      "aliases": "desatascar destapar destape drenaje",
+      "description": "Desatascador con pistón manual que aplica succión y presión para despejar obstrucciones cercanas al punto de acceso. Se usa en aparatos sanitarios como lavabos, bañeras e inodoros con el adaptador que corresponda.\n\nLa ROPUMP Super Plus es una bomba manual de destape para obstrucciones en puntos de desagüe accesibles. Su formato compacto facilita trasladarla y elegir el adaptador apropiado para el punto de trabajo.",
+      "specifications": [
+        [
+          "Accionamiento",
+          "Manual"
+        ],
+        [
+          "Método",
+          "Succión y presión"
+        ],
+        [
+          "Aplicación",
+          "Desagües de aparatos sanitarios"
+        ],
+        [
+          "Accionamiento",
+          "Bomba manual de presión y succión"
+        ]
+      ],
+      "referenceUrls": [
+        "https://rothenberger.com/us-en/products/pipe-clearing-devices/ropump-super-plus-072070x",
+        "https://www.corderaguas.com/product/ropump-super-plus/"
+      ],
+      "technicalSheet": "rothenberger-ropump-super-plus.pdf",
+      "sku": "ROT-008",
+      "manufacturerReference": "072070X (2 adaptadores) · 1000001762 (3 adaptadores y bolsa)"
+    },
+    {
+      "id": "rothenberger-rospi-6-h-e",
+      "brand": "ROTHENBERGER",
+      "model": "ROSPI 6 H+E",
+      "name": "Desatascadora ROSPI 6 H+E",
+      "group": "Inspección y destape",
+      "use": "Destape de tuberías con una herramienta compacta.",
+      "sectors": [
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "/assets/productos/rothenberger-rospi-6-h-e.webp",
+      "verify": "Confirmar longitud y diámetro de la espiral para la tubería que se va a limpiar.",
+      "aliases": "desatascar destapar destape drenaje",
+      "description": "Desatascadora compacta de espiral para intervenir en tuberías de fregaderos, duchas y bañeras. Puede girarse a mano o accionarse con un taladro compatible para guiar la espiral hacia el atasco.\n\nLa ROSPI 6 H+E Plus se ofrece con una espiral de 4,5 m en la referencia indicada. La ficha diferencia las configuraciones ROSPI 6, 8 y 10 según el diámetro y alcance de la espiral.",
+      "specifications": [
+        [
+          "Accionamiento",
+          "Manual o con taladro"
+        ],
+        [
+          "Método",
+          "Espiral mecánica"
+        ],
+        [
+          "Aplicación",
+          "Desagües y ramales pequeños"
+        ],
+        [
+          "Referencia documentada",
+          "72090 con espiral de 4,5 m"
+        ]
+      ],
+      "referenceUrls": [
+        "https://rothenberger.com/es-es/productos/equipos-de-limpieza-de-tuberias/rospi-6-h-e-plus-72090"
+      ],
+      "technicalSheet": "rothenberger-rospi-6-h-e.pdf",
+      "sku": "ROT-009",
+      "manufacturerReference": "72090"
+    },
+    {
+      "id": "rothenberger-roleak-aqua-3plus",
+      "brand": "ROTHENBERGER",
+      "model": "ROLeak Aqua 3Plus",
+      "name": "ROLeak Aqua 3Plus",
+      "group": "Detección de fugas",
+      "use": "Localización de fugas de agua en instalaciones de edificios.",
+      "sectors": [
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/06/DetectorFugas-300x300.png",
+      "verify": "Confirmar la aplicación y el conjunto de sensores.",
+      "aliases": "",
+      "description": "Detector acústico que amplifica el ruido asociado a una fuga de agua para ayudar a localizarla. Permite escuchar en distintos puntos de la instalación y usar un micrófono de suelo externo cuando el conjunto lo incluye.\n\nEl Aqua 3Plus amplifica el sonido captado en puntos de contacto. La ficha distingue la punta de medición Bluetooth y el micrófono de suelo, identificado como un accesorio para otro tipo de escucha.",
+      "specifications": [
+        [
+          "Tecnología",
+          "Escucha acústica"
+        ],
+        [
+          "Materiales documentados",
+          "Cobre, multicapa y PEX"
+        ],
+        [
+          "Uso",
+          "Localización de fugas dentro de edificios"
+        ],
+        [
+          "Micrófono de suelo",
+          "Accesorio de referencia 1500003535 según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/roleak-aqua-3plus-set/"
+      ],
+      "technicalSheet": "rothenberger-roleak-aqua-3plus.pdf",
+      "sku": "ROT-010",
+      "manufacturerReference": "1500003533 (kit)"
+    },
+    {
+      "id": "rothenberger-rp-50-s-rp-50-s-inox",
+      "brand": "ROTHENBERGER",
+      "model": "RP 50-S / RP 50-S INOX",
+      "name": "Bomba de prueba RP 50-S / RP 50-S INOX",
+      "group": "Pruebas de presión",
+      "use": "Equipo para pruebas de presión, según la aplicación.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/RP-50-S-1-300x300.png",
+      "verify": "Confirmar el modelo y los requisitos de la prueba.",
+      "aliases": " HVAC electromecánica",
+      "description": "Bomba manual para presurizar tuberías y recipientes durante una prueba de estanqueidad. El sistema de doble válvula permite ajustar la presión y verificar cómo se comporta durante la prueba.\n\nLa ficha presenta versiones estándar e inoxidable para ensayos en líneas y recipientes. El manómetro de escala fina figura como una opción aparte para pruebas a menor presión.",
+      "specifications": [
+        [
+          "Presión máxima del equipo",
+          "60 bar"
+        ],
+        [
+          "Depósito documentado",
+          "12 L"
+        ],
+        [
+          "Modelos",
+          "RP 50-S y RP 50-S INOX"
+        ],
+        [
+          "Escala del manómetro estándar",
+          "Incrementos de 1 bar en el rango de 0 a 60 bar"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/rp-50-s-rp-50-s-inox/"
+      ],
+      "technicalSheet": "rothenberger-rp-50-s-rp-50-s-inox.pdf",
+      "sku": "ROT-011",
+      "manufacturerReference": "60200 (RP 50-S) · 60203 (RP 50-S INOX)"
+    },
+    {
+      "id": "rothenberger-rocut-xl-315",
+      "brand": "ROTHENBERGER",
+      "model": "ROCUT XL 315",
+      "name": "Cortatubos ROCUT XL 315",
+      "group": "Corte de tubería",
+      "use": "Corte de tubería plástica.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "/assets/productos/rothenberger-rocut-xl-315.webp",
+      "verify": "Confirmar material, diámetros y versión del equipo.",
+      "aliases": "",
+      "description": "Cortatubos para preparar secciones de tubería plástica de gran diámetro. ROTHENBERGER documenta una cuchilla de repuesto específica para el ROCUT XL 315.\n\nEl ROCUT XL 315 está diseñado para cortar tubos de polietileno en zanjas. En la ficha aparecen otros tamaños de la familia XL, por lo que conviene indicar diámetro y material para elegir la herramienta.",
+      "specifications": [
+        [
+          "Tipo de herramienta",
+          "Cortatubos para plástico"
+        ],
+        [
+          "Consumible",
+          "Cuchilla de corte ROCUT XL 315"
+        ],
+        [
+          "Configuración",
+          "Diámetro, material y pared a confirmar"
+        ],
+        [
+          "Capacidad documentada",
+          "Tubería de PE de hasta 315 mm"
+        ]
+      ],
+      "referenceUrls": [
+        "https://rothenberger.com/es-es/productos/accessories/cuchilla-de-corte-rocut-xl-315-1500000795"
+      ],
+      "technicalSheet": "rothenberger-rocut-xl-315.pdf",
+      "sku": "ROT-012"
+    },
+    {
+      "id": "sebakmt-hl-50-bt",
+      "brand": "SebaKMT",
+      "model": "HL 50-BT",
+      "name": "HL 50-BT",
+      "group": "Detección de fugas",
+      "use": "Escucha acústica portátil para revisar válvulas, hidrantes y tuberías de agua.",
+      "sectors": [
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/HL-50-BT-RemovedBG-300x300.png",
+      "verify": "Confirmar material de la tubería y accesos.",
+      "aliases": "",
+      "description": "El HL 50-BT es un detector acústico de mano. Su sensor integrado recoge vibraciones en puntos accesibles de la red y transmite el sonido a los auriculares Bluetooth. La pantalla combina un valor numérico y una barra para comparar el nivel sonoro entre puntos, mientras el filtro ayuda a distinguir la señal que interesa del ruido de fondo.\n\nLa ficha indica un intervalo de temperatura de operación para inspecciones en campo. También lista distintos conjuntos de micrófono externo para adaptar la escucha al tipo de superficie o punto de acceso.",
+      "specifications": [
+        [
+          "Sensor",
+          "Captación acústica integrada"
+        ],
+        [
+          "Escucha",
+          "Auriculares inalámbricos Bluetooth"
+        ],
+        [
+          "Pantalla",
+          "Nivel sonoro numérico y gráfico de barras"
+        ],
+        [
+          "Filtrado",
+          "Filtro de frecuencia para distintas condiciones de escucha"
+        ],
+        [
+          "Alimentación",
+          "Batería recargable"
+        ],
+        [
+          "Ampliación",
+          "Micrófonos externos compatibles según el trabajo"
+        ],
+        [
+          "Temperatura de operación",
+          "De −10 °C a +50 °C según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://sebakmt.com/es/productos/microfono-de-suelo/hl-50-bt-kompaktes-lecksuchgeraet-fuer-schnelle-punktortung/",
+        "https://sebakmt.com/en/products/ground-microphone/hl-50-bt-compact-leak-detector-for-fast-pinpointing/",
+        "https://www.corderaguas.com/product/hl-50-bt/"
+      ],
+      "technicalSheet": "sebakmt-hl-50-bt.pdf",
+      "sku": "SEB-001",
+      "applications": [
+        "Escuchar válvulas e hidrantes durante recorridos de inspección.",
+        "Revisar tuberías y accesorios accesibles en edificios.",
+        "Acotar una zona sospechosa con un micrófono de suelo externo compatible."
+      ],
+      "configuration": "El conjunto estándar del fabricante incluye receptor con sensor integrado, auriculares Bluetooth, cargador, adaptadores y maleta. Confirmá con nosotros cuál conjunto se cotiza y si requiere micrófono externo."
+    },
+    {
+      "id": "sebakmt-hydrolux-hl-7000",
+      "brand": "SebaKMT",
+      "model": "HYDROLUX HL 7000",
+      "name": "HYDROLUX HL 7000",
+      "group": "Detección de fugas",
+      "use": "Localización electroacústica de fugas en tuberías enterradas.",
+      "sectors": [
+        "acueductos",
+        "edificios"
+      ],
+      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/07/HL7000-RemovedBG-300x300.png",
+      "verify": "Confirmar el método necesario y el equipo que incluye.",
+      "aliases": "",
+      "description": "El HL 7000 ayuda a ubicar fugas en tuberías enterradas a partir del ruido que llega a la superficie o a un punto de contacto. La unidad permite escuchar la señal, comparar niveles de sonido y revisar las frecuencias registradas. El micrófono de suelo capta señales en redes con materiales como PVC, PE, acero y hierro fundido.\n\nLa ficha técnica especifica el ancho de banda del sistema y documenta sensores intercambiables para distintas intervenciones. Reporta más de diez horas de operación en la configuración descrita.",
+      "specifications": [
+        [
+          "Detección",
+          "Electroacústica con análisis de frecuencias"
+        ],
+        [
+          "Lectura",
+          "Pantalla táctil a color con niveles actuales y mínimos"
+        ],
+        [
+          "Registro",
+          "Grabación de audio y mediciones continuas de 3, 15 o 30 minutos"
+        ],
+        [
+          "Ubicación",
+          "Receptor GPS integrado"
+        ],
+        [
+          "Conectividad",
+          "Bluetooth con auriculares y sensores compatibles"
+        ],
+        [
+          "Ampliación",
+          "Sensor de gas trazador opcional"
+        ],
+        [
+          "Banda de análisis",
+          "De 0 a 4.000 Hz según ficha"
+        ]
+      ],
+      "referenceUrls": [
+        "https://sebakmt.com/es/productos/microfono-de-suelo/deteccion-electroacustica-de-fugas-hl-7000/",
+        "https://www.corderaguas.com/product/hydrolux-hl-7000/"
+      ],
+      "technicalSheet": "sebakmt-hydrolux-hl-7000.pdf",
+      "sku": "SEB-002",
+      "youtubeId": "QlFa6aMEzHA",
+      "youtubeEmbed": false,
+      "videoTitle": "Desempaque del geófono Hydrolux HL 7000",
+      "applications": [
+        "Acotar el punto de fuga antes de abrir pavimento o excavar.",
+        "Comparar registros acústicos en distintos puntos de una red de agua.",
+        "Complementar la búsqueda con gas trazador cuando la señal acústica sea insuficiente."
+      ],
+      "configuration": "El micrófono de suelo, la sonda de contacto y el sensor de gas trazador se seleccionan según el trabajo. Confirmá los componentes del conjunto al pedir la cotización."
+    },
+    {
+      "id": "sebakmt-udm-300e",
+      "brand": "SebaKMT",
+      "model": "UDM-300E",
+      "name": "UDM-300E",
+      "group": "Medición de caudal",
+      "use": "Instrumentación portátil para mediciones puntuales de caudal.",
+      "sectors": [
+        "electromecanica",
+        "acueductos",
+        "industria-y-biogas"
+      ],
+      "photo": "/assets/productos/sebakmt-udm-300e.webp",
+      "verify": "Confirmar el diámetro y material de la tubería, el rango de caudal y los transductores adecuados para el punto de medición.",
+      "aliases": "macromedición macromedidor caudalímetro",
+      "description": "Caudalímetro ultrasónico portátil para medir agua en tuberías. El UDM-300E calcula la velocidad del flujo a partir de la diferencia de tiempo de tránsito entre sus transductores externos. Sirve para mediciones puntuales y para evaluar los caudales nocturnos de una red.\n\nLa ficha describe un caudalímetro portátil para agua, equipado con transductores IP68. La duración de la batería cambia entre operación continua y mediciones programadas, lo que permite seleccionar un esquema de registro conforme al trabajo.",
+      "specifications": [
+        [
+          "Tecnología",
+          "Ultrasonido por tiempo de tránsito"
+        ],
+        [
+          "Transductores",
+          "Montaje externo, protección IP68"
+        ],
+        [
+          "Modo de registro",
+          "Medición de caudal nocturno mínimo"
+        ],
+        [
+          "Autonomía indicativa",
+          "Más de 48 h en medición continua, según configuración documentada"
+        ]
+      ],
+      "referenceUrls": [
+        "https://sebakmt.com/en/products/flow-measurement/udm-300/"
+      ],
+      "technicalSheet": "sebakmt-udm-300e.pdf",
+      "sku": "SEB-003"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+const normalize = value => value
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+function initFilters(filters) {
+  const search = filters.querySelector('[data-search-input]');
+  const brand = filters.querySelector('[data-brand-filter]');
+  const group = filters.querySelector('[data-group-filter]');
+  const results = document.querySelector('[data-results]');
+  const noResults = document.querySelector('[data-no-results]');
+  const moreProducts = document.querySelector('[data-more-products]');
+  const clear = document.querySelector('[data-clear-filters]');
+  const cards = Array.from(document.querySelectorAll('[data-grid] [data-card]'), card => ({
+    card,
+    terms: normalize(card.dataset.search),
+  }));
+  const params = new URLSearchParams(location.search);
+  search.value = params.get('q') ?? '';
+  const requestedBrand = new URLSearchParams(location.hash.slice(1)).get('marca') ?? params.get('marca');
+  if (requestedBrand) {
+    const match = cards.find(({ card }) => normalize(card.dataset.brand) === normalize(requestedBrand));
+    if (match) brand.value = match.card.dataset.brand;
+  }
+
+  function updateFilterUrl(clearSearch = false) {
+    const url = new URL(location.href);
+    url.searchParams.delete('marca');
+    if (brand.value) url.hash = 'marca=' + encodeURIComponent(brand.value);
+    else if (url.hash.startsWith('#marca=')) url.hash = '';
+    if (clearSearch) url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function update() {
+    const queryTerms = normalize(search.value).split(' ').filter(Boolean);
+    let visible = 0;
+    for (const { card, terms } of cards) {
+      const matches = (!brand.value || card.dataset.brand === brand.value)
+        && (!group.value || card.dataset.group === group.value)
+        && queryTerms.every(term => terms.includes(term));
+      card.hidden = !matches;
+      if (matches) visible++;
+    }
+    results.textContent = visible + (visible === 1 ? ' referencia' : ' referencias');
+    noResults.hidden = visible !== 0;
+    if (moreProducts) moreProducts.hidden = !moreProducts.querySelector('[data-card]:not([hidden])');
+    clear.hidden = !(search.value || brand.value || group.value);
+  }
+
+  search.addEventListener('input', update);
+  brand.addEventListener('change', () => {
+    updateFilterUrl();
+    update();
+  });
+  group.addEventListener('change', update);
+  clear.addEventListener('click', () => {
+    search.value = brand.value = group.value = '';
+    updateFilterUrl(true);
+    update();
+    search.focus();
+  });
+  update();
+}
+
+for (const img of document.querySelectorAll('[data-image] img')) {
+  img.addEventListener('error', () => img.remove(), { once: true });
+  if (img.complete && img.naturalWidth === 0 && img.loading !== 'lazy') img.remove();
+}
+const filters = document.querySelector('[data-filters]');
+if (filters) initFilters(filters);
+
+const storageKey = 'corderaguas:cotizacion:v1';
+const dialog = document.querySelector('[data-quote-dialog]');
+const codes = new Map(Object.entries(JSON.parse(dialog.dataset.productCodes || '{}')));
+const list = dialog.querySelector('[data-quote-items]');
+const empty = dialog.querySelector('[data-quote-empty]');
+const actions = dialog.querySelector('[data-quote-actions]');
+const closeButton = dialog.querySelector('[data-close-quote]');
+const email = dialog.querySelector('[data-quote-email]');
+const whatsapp = dialog.querySelector('[data-whatsapp]');
+const announcement = document.querySelector('[data-announcement]');
+let persistentStorage = true;
+let items = new Map();
+
+function readQuote() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (!Array.isArray(saved)) return new Map();
+    return new Map(saved.filter(item =>
+      item && typeof item.id === 'string' && /^[a-z0-9-]{1,130}$/.test(item.id)
+      && typeof item.name === 'string' && item.name.length < 250
+      && typeof item.brand === 'string' && item.brand.length < 100
+      && Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 99999,
+    ).map(item => [item.id, item]));
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) persistentStorage = false;
+    return new Map();
+  }
+}
+
+function quoteMessage() {
+  return [
+    'Hola, quisiera solicitar una cotización para los siguientes equipos de Corderaguas:',
+    '',
+    ...Array.from(items.values(), item => {
+      const code = codes.get(item.id);
+      return '• ' + (code ? '[' + code + '] ' : '') + item.brand + ' ' + item.name + ' — Cantidad: ' + item.quantity;
+    }),
+    '',
+    'Gracias.',
+  ].join('\n');
+}
+
+function updateSummary() {
+  const total = Array.from(items.values()).reduce((sum, item) => sum + item.quantity, 0);
+  for (const count of document.querySelectorAll('[data-quote-count]')) count.textContent = total;
+  empty.hidden = items.size > 0;
+  actions.hidden = items.size === 0;
+  if (whatsapp && items.size) {
+    const url = new URL('https://wa.me/' + whatsapp.dataset.phone);
+    url.searchParams.set('text', quoteMessage());
+    whatsapp.href = url;
+  }
+  if (email && items.size) {
+    const subject = encodeURIComponent('Solicitud de cotización | Corderaguas');
+    const body = encodeURIComponent(quoteMessage().replace(/\n/g, '\r\n'));
+    email.href = 'mailto:' + email.dataset.quoteEmail + '?subject=' + subject + '&body=' + body;
+  }
+}
+
+function makeRow(item) {
+  const row = document.createElement('div');
+  const label = document.createElement('div');
+  const name = document.createElement('strong');
+  const brand = document.createElement('small');
+  const quantity = document.createElement('input');
+  const remove = document.createElement('button');
+
+  row.className = 'quote-row';
+  name.textContent = item.name;
+  brand.textContent = [item.brand, codes.get(item.id)].filter(Boolean).join(' · ');
+  label.append(name, brand);
+
+  quantity.type = 'number';
+  quantity.min = '1';
+  quantity.max = '99999';
+  quantity.step = '1';
+  quantity.value = item.quantity;
+  quantity.setAttribute('aria-label', 'Cantidad de ' + item.name);
+  quantity.addEventListener('change', () => {
+    const requested = quantity.valueAsNumber;
+    const next = Number.isFinite(requested) ? Math.min(99999, Math.max(1, Math.round(requested))) : item.quantity;
+    quantity.value = String(next);
+    items = freshItems();
+    const current = items.get(item.id);
+    if (current) items.set(item.id, { ...current, quantity: next });
+    saveQuote();
+  });
+
+  remove.type = 'button';
+  remove.className = 'icon-button';
+  remove.setAttribute('aria-label', 'Quitar ' + item.name);
+  remove.textContent = '×';
+  remove.addEventListener('click', () => {
+    items = freshItems();
+    items.delete(item.id);
+    saveQuote();
+    renderQuote();
+    (list.querySelector('button') || closeButton).focus();
+  });
+  row.append(label, quantity, remove);
+  return row;
+}
+
+function freshItems() {
+  return persistentStorage ? readQuote() : items;
+}
+function renderQuote() {
+  list.replaceChildren(...Array.from(items.values(), makeRow));
+  updateSummary();
+}
+function saveQuote() {
+  if (persistentStorage) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...items.values()]));
+    } catch {
+      persistentStorage = false;
+    }
+  }
+  updateSummary();
+}
+
+items = readQuote();
+renderQuote();
+function addQuoteItem(id, brand, name, amount) {
+  items = freshItems();
+  const quantity = items.get(id)?.quantity || 0;
+  items.set(id, { id, brand, name, quantity: Math.min(quantity + amount, 99999) });
+  saveQuote();
+  announcement.textContent = name + ' agregado. Cantidad: ' + items.get(id).quantity + '.';
+}
+document.addEventListener('click', event => {
+  const voiceAdd = event.target.closest('[data-voice-add]');
+  if (voiceAdd && !voiceAdd.disabled) {
+    const id = voiceAdd.dataset.voiceAdd;
+    const quantity = Number(voiceAdd.dataset.quantity);
+    const product = JSON.parse(document.body.dataset.voiceProducts || '{}')[id];
+    if (product && codes.get(id) === product.code && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99999) {
+      addQuoteItem(id, product.brand, product.name, quantity);
+      document.querySelector('[data-voice-dialog]')?.close();
+      renderQuote();
+      if (!dialog.open) dialog.showModal();
+      closeButton.focus();
+    }
+  }
+  const add = event.target.closest('[data-add]');
+  if (add) {
+    const { add: id, brand, name } = add.dataset;
+    addQuoteItem(id, brand, name, 1);
+  }
+  if (add?.dataset.quoteNow !== undefined || event.target.closest('[data-open-quote]')) {
+    items = freshItems();
+    renderQuote();
+    if (!dialog.open) dialog.showModal();
+    closeButton.focus();
+  }
+  if (event.target === dialog || event.target.closest('[data-close-quote]')) dialog.close();
+});
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey && event.key !== null) return;
+  items = readQuote();
+  if (!dialog.open) updateSummary();
+});
+const videoDialog = document.querySelector('[data-video-dialog]');
+if (typeof videoDialog?.showModal === 'function') {
+  const frame = videoDialog.querySelector('[data-video-src]');
+  document.querySelector('[data-open-video]').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    videoDialog.showModal();
+    frame.src = frame.dataset.videoSrc;
+  });
+  const stopVideo = () => frame.removeAttribute('src');
+  videoDialog.querySelector('[data-close-video]').addEventListener('click', () => {
+    stopVideo();
+    videoDialog.close();
+  });
+  videoDialog.addEventListener('cancel', stopVideo);
+}
+
+const installButton = document.querySelector('[data-install-open]');
+const installDialog = document.querySelector('[data-install-dialog]');
+if (installButton && typeof installDialog?.showModal === 'function') {
+  const nativeInstall = installDialog.querySelector('[data-install-native]');
+  const closeInstall = installDialog.querySelector('[data-install-close]');
+  let installPrompt;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    nativeInstall.hidden = false;
+  });
+  installButton.addEventListener('click', () => {
+    if (!installDialog.open) installDialog.showModal();
+  });
+  nativeInstall.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    try {
+      const choice = await prompt.prompt();
+      if (choice.outcome === 'accepted' && installDialog.open) installDialog.close();
+    } catch {
+      // Keep the manual instructions available if the browser withdraws its prompt.
+    } finally {
+      nativeInstall.hidden = !installPrompt;
+      if (installDialog.open && nativeInstall.hidden) closeInstall.focus();
+    }
+  });
+  closeInstall.addEventListener('click', () => installDialog.close());
+}

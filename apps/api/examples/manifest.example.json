@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "productId": "example-product",
+      "code": "EXAMPLE-001",
+      "model": "Example model",
+      "manufacturerReference": null,
+      "pdfUrl": "https://example.com/example.pdf",
+      "pdfPath": "example.pdf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "pages": [1],
+      "ocrPages": []
+    }
+  ]
+}
