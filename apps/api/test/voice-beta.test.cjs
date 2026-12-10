@@ -12,6 +12,26 @@ test('public beta fails closed without an exact authorized origin, secret and 12
   for (const change of [ {VOICE_BETA_ORIGIN:''}, {VOICE_BETA_ORIGIN:'http://beta.example.test'}, {VOICE_API_ORIGIN:'https://api.example.test/path'}, {VOICE_BETA_ACCESS_CODE:'short'}, {ALLOWED_ORIGINS:'https://other.example.test'}, {VOICE_SESSION_SECONDS:'121'}, {CATALOG_PREVIEW_ENABLED:'true'} ]) assert.throws(() => loadConfig({...betaEnv,...change}));
 });
 
+test('public access requires explicit opt-in and accepts a 180-second cap without a beta code', () => {
+  const env = { ...betaEnv, VOICE_PUBLIC_ACCESS: 'true', VOICE_BETA_ACCESS_CODE: '', VOICE_SESSION_SECONDS: '180' };
+  const config = loadConfig(env); assert.equal(config.voicePublicAccess, true); assert.equal(config.voiceSessionSeconds, 180);
+  assert.throws(() => loadConfig({ ...env, VOICE_SESSION_SECONDS: '181' }));
+  assert.throws(() => loadConfig({ ...env, VOICE_BETA_ORIGIN: 'https://other.example.test' }));
+  assert.throws(() => loadConfig({ ...env, VOICE_PUBLIC_ACCESS: 'invalid' }));
+  const { VoiceController } = require('../dist/voice.controller'); const { VoiceService } = require('../dist/voice.service');
+  const oldKey = process.env.OPENAI_API_KEY; process.env.OPENAI_API_KEY = 'synthetic-only';
+  try {
+    const service = new VoiceService(config, { isAvailable: () => true }); const controller = new VoiceController(service, config);
+    const res = () => ({ code: 200, body: null, headers: {}, set(k,v){this.headers[k]=v;return this},status(n){this.code=n;return this},send(v){this.body=v;return this},type(){return this},json(v){this.body=v;return this} });
+    const good = res(); controller.page({ headers:{host:'api.example.test'}, query:{parent_origin:'https://beta.example.test'} }, good);
+    assert.equal(good.code, 200); assert.equal(good.headers['Cache-Control'], 'no-store');
+    const token = good.body.match(/const beta=false; let token="([a-f0-9]+)"/)?.[1];
+    assert.equal(typeof token, 'string'); assert.equal(service.acceptsToken(token, true), true);
+    const bad = res(); controller.page({ headers:{host:'api.example.test'}, query:{parent_origin:'https://other.example.test'} }, bad); assert.equal(bad.code,403);
+    const auth = res(); controller.authorize({headers:{host:'api.example.test',origin:'https://api.example.test'}},{accessCode:'synthetic'},auth); assert.equal(auth.code,403);
+  } finally { if(oldKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldKey; }
+});
+
 test('five independent sessions are admitted, a sixth is rejected before OpenAI, and cleanup is isolated', async () => {
   const oldLoad=Module._load, oldFetch=global.fetch, oldKey=process.env.OPENAI_API_KEY;
   let providerCalls=0, hangups=0; const sockets=[];

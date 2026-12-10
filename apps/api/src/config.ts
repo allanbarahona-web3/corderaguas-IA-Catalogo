@@ -10,6 +10,7 @@ export interface AppConfig {
   voiceBetaOrigin?: string;
   voiceApiOrigin?: string;
   voiceBetaAccessCode?: string;
+  voicePublicAccess?: boolean;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
@@ -27,6 +28,9 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   const voiceBetaOrigin = env.VOICE_BETA_ORIGIN || undefined;
   const voiceApiOrigin = env.VOICE_API_ORIGIN || undefined;
   const voiceBetaAccessCode = env.VOICE_BETA_ACCESS_CODE || undefined;
+  const publicAccessValue = env.VOICE_PUBLIC_ACCESS ?? 'false';
+  if (publicAccessValue !== 'true' && publicAccessValue !== 'false') throw new Error('VOICE_PUBLIC_ACCESS must be true or false');
+  const voicePublicAccess = publicAccessValue === 'true';
   const publicVoice = voiceValue === 'true' && bindAddress !== '127.0.0.1';
   if (publicVoice) {
     if (env.CATALOG_PREVIEW_ENABLED === 'true') throw new Error('Public voice cannot serve the local catalog preview');
@@ -34,7 +38,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
       let url: URL; try { url = new URL(origin || ''); } catch { throw new Error('Public voice requires exact HTTPS origins'); }
       if (url.protocol !== 'https:' || url.origin !== origin) throw new Error('Public voice requires exact HTTPS origins');
     }
-    if (!voiceBetaAccessCode || voiceBetaAccessCode.length < 24 || voiceBetaAccessCode.length > 256) throw new Error('Public voice requires a beta access code of 24–256 characters');
+    if (!voicePublicAccess && (!voiceBetaAccessCode || voiceBetaAccessCode.length < 24 || voiceBetaAccessCode.length > 256)) throw new Error('Public voice requires a beta access code of 24–256 characters');
   }
 
   const allowedOrigins = (env.ALLOWED_ORIGINS ?? '').split(',').map((value) => value.trim()).filter(Boolean);
@@ -64,6 +68,6 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   if (!/^\d+$/.test(duration) || Number(duration) < 20 || Number(duration) > 600) {
     throw new Error('VOICE_SESSION_SECONDS must be an integer between 20 and 600');
   }
-  if (publicVoice && (Number(duration) > 120 || !voiceBetaOrigin || !allowedOrigins.includes(voiceBetaOrigin))) throw new Error('Public voice requires the allowed beta origin and a session limit no greater than 120 seconds');
-  return { port: Number(portValue), bindAddress, allowedOrigins, voiceEnabled: voiceValue === 'true', catalogIndexPath, realtimeModel, voiceSessionSeconds: Number(duration), ...(catalogIndexSpacesKey ? { catalogIndexSpacesKey } : {}), ...(voiceBetaOrigin ? { voiceBetaOrigin } : {}), ...(voiceApiOrigin ? { voiceApiOrigin } : {}), ...(voiceBetaAccessCode ? { voiceBetaAccessCode } : {}) };
+  if (publicVoice && (Number(duration) > (voicePublicAccess ? 180 : 120) || !voiceBetaOrigin || !allowedOrigins.includes(voiceBetaOrigin))) throw new Error('Public voice requires the allowed origin and a session limit within the configured access mode');
+  return { port: Number(portValue), bindAddress, allowedOrigins, voiceEnabled: voiceValue === 'true', catalogIndexPath, realtimeModel, voiceSessionSeconds: Number(duration), ...(voicePublicAccess ? { voicePublicAccess } : {}), ...(catalogIndexSpacesKey ? { catalogIndexSpacesKey } : {}), ...(voiceBetaOrigin ? { voiceBetaOrigin } : {}), ...(voiceApiOrigin ? { voiceApiOrigin } : {}), ...(voiceBetaAccessCode ? { voiceBetaAccessCode } : {}) };
 }

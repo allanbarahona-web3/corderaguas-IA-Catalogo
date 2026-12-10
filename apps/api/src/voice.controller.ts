@@ -20,13 +20,16 @@ export class VoiceController {
     if (this.beta()) {
       if (parentOrigin !== this.config!.voiceBetaOrigin) { res.status(403).send('No disponible'); return; }
     } else if ((req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) || (parentOrigin !== undefined && (typeof parentOrigin !== 'string' || !this.config?.allowedOrigins.includes(parentOrigin)))) { res.status(403).send('No disponible'); return; }
+    const publicAccess = this.beta() && this.config?.voicePublicAccess === true;
+    const token = publicAccess ? this.voice.issuePublicGrant() : this.beta() ? '' : this.voice.token;
+    if (publicAccess && !token) { res.status(503).send('No disponible'); return; }
     res.set('Cache-Control', 'no-store').set('Content-Security-Policy', "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:" + (this.beta() ? `; frame-ancestors ${this.config!.voiceBetaOrigin}` : ''));
-    res.type('html').send(page(this.beta() ? '' : this.voice.token, parentOrigin, this.beta()));
+    res.type('html').send(page(token || '', parentOrigin, this.beta() && !publicAccess));
   }
   @Post('authorize')
   authorize(@Req() req: any, @Body() body: unknown, @Res() res: any): void {
     res.set('Cache-Control', 'no-store');
-    if (!this.beta() || !this.validHost(req) || req.headers.origin !== this.config!.voiceApiOrigin || !body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).join(',') !== 'accessCode') { res.status(403).json({ error: 'forbidden' }); return; }
+    if (!this.beta() || this.config?.voicePublicAccess || !this.validHost(req) || req.headers.origin !== this.config!.voiceApiOrigin || !body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).join(',') !== 'accessCode') { res.status(403).json({ error: 'forbidden' }); return; }
     const token = this.voice.authorizeBeta((body as any).accessCode);
     if (!token) { res.status(403).json({ error: 'forbidden' }); return; }
     res.json({ token });

@@ -19,6 +19,13 @@ export class VoiceService implements OnModuleDestroy {
   private ended = new Map<string, { reason: 'duration_limit' | 'sideband_error' | 'sideband_closed'; expiresAt: number; ownerToken?: string }>();
   constructor(@Inject('APP_CONFIG') private readonly config: AppConfig, @Inject(CatalogLookupService) private readonly lookup: CatalogLookupService) {}
   enabled(): boolean { return this.config.voiceEnabled && !!process.env.OPENAI_API_KEY; }
+  issuePublicGrant(): string | null {
+    if (!this.enabled() || !this.config.voicePublicAccess) return null;
+    const now = Date.now();
+    for (const [key, expiry] of this.grants) if (expiry <= now) this.grants.delete(key);
+    if (this.grants.size >= 100) return null;
+    const token = randomBytes(32).toString('hex'); this.grants.set(token, now + 600000); return token;
+  }
   authorizeBeta(code: unknown): string | null {
     const now = Date.now(); this.authAttempts = this.authAttempts.filter(t => t > now - 600000);
     if (!this.enabled() || !this.config.voiceBetaAccessCode || this.authAttempts.length >= 30 || typeof code !== 'string' || code.length > 256) return null;
