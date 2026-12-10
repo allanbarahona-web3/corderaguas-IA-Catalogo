@@ -14,7 +14,7 @@ async function bootstrap(): Promise<void> {
     const directory = process.env.CATALOG_PREVIEW_VARIANT === 'source' ? resolve(__dirname, '../../web/dist') : resolve('local-data/catalog-preview');
     app.use(express.static(directory, { setHeaders: (res: any) => { res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex, nofollow'); } }));
   }
-  await app.listen(config.port, '127.0.0.1');
+  await app.listen(config.port, config.bindAddress);
 }
 
 void bootstrap();

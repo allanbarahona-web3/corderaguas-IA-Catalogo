@@ -1,6 +1,9 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { AppConfig } from './config';
+import { spacesClient } from './spaces';
 
 type Page = { text: string; extractionStatus: string };
 type Document = { key: string; url: string; status: string; sha256: string | null; pages: Record<string, Page> };
@@ -12,12 +15,14 @@ type Product = {
   verification: { status: string; flags: string[]; verifiedFacts: Fact[] };
 };
 type Catalog = { products: Product[]; documents: Document[] };
-type ProductResult = { productId: string; code: string; model: string; manufacturerReference: string | null; catalogDescription: { excerpt: string; source: 'catalog' } | null };
+type ProductResult = { productId: string; code: string; model: string; manufacturerReference: string | null; catalogDescription: { excerpt: string; source: 'catalog' } | null; publishedSpecifications?: { label: string; value: string; verification: 'unverified' }[]; publishedDetails?: { name: string; brand: string; group: string; use: string; verify: string } };
 type Evidence = { field: string; value: string; unit: string; model: string; manufacturerReference: string; citation: { url: string; viewerPage: number; publicAccess: 'unconfirmed' } };
 export type LookupResult =
   | { outcome: 'unavailable'; reason: 'index_missing_or_invalid' }
   | { outcome: 'product_match'; product: ProductResult; verifiedFacts: Evidence[] }
   | { outcome: 'technical_answer'; product: ProductResult; answer: Evidence }
+  | { outcome: 'catalog_answer'; product: ProductResult; answer: { label: string; value: string; source: 'catalog'; requiresConfirmation: true } }
+  | { outcome: 'conflicting_evidence'; product: ProductResult; answer: Evidence; catalogValue: { label: string; value: string; source: 'catalog' }; reason: string }
   | { outcome: 'ambiguous'; candidates: ProductResult[]; clarification: string }
   | { outcome: 'insufficient_evidence'; product?: ProductResult; reason: string };
 
@@ -75,17 +80,81 @@ function verifiedEvidence(p: Product, doc: Document | undefined): Evidence[] {
   });
 }
 
+type SpecKind = 'diameter' | 'pressure' | 'weight' | 'power' | 'speed' | 'voltage' | 'thickness' | 'compatibility';
+function requestedKinds(text: string): SpecKind[] {
+  const q = normalize(text); const kinds: SpecKind[] = [];
+  const patterns: [SpecKind, RegExp][] = [
+    ['diameter', /\b(diametros?|pulgadas?|rango|rangos|medidas?)\b/], ['pressure', /\b(presion|presiones)\b/],
+    ['weight', /\b(peso|pesa)\b/], ['power', /\b(potencia)\b/], ['speed', /\b(velocidad)\b/],
+    ['voltage', /\b(voltaje|tension)\b/], ['thickness', /\b(espesor)\b/], ['compatibility', /\b(compatibilidad|compatible)\b/],
+  ];
+  for (const [kind, pattern] of patterns) if (pattern.test(q)) kinds.push(kind);
+  return kinds;
+}
+function catalogFact(product: ProductResult, kind: SpecKind, request: string): { label: string; value: string; source: 'catalog' } | undefined {
+  const matches = (product.publishedSpecifications || []).filter(({ label, value }) => {
+    const key = normalize(label);
+    const query = normalize(request);
+    if (/\b(maxim[ao]|minim[ao])\b/.test(query) && !key.split(' ').some(word => /^(maxim[ao]|minim[ao])$/.test(word) && query.split(' ').includes(word))) return false;
+    if (kind === 'diameter') {
+      // A family-wide range or an optional extension must not be attributed to this variant's standard range.
+      return /\b(diametro|rango estandar)\b/.test(key) && !/opcional|familia|general/.test(key) && !/segun diametro|segun rodillos|dependiendo|variante/i.test(normalize(value));
+    }
+    return requestedKinds(key).includes(kind);
+  });
+  return matches.length === 1 ? { label: matches[0].label, value: matches[0].value, source: 'catalog' } : undefined;
+}
+function comparableRange(value: string, unit = ''): [number, number] | null {
+  const text = value.toLowerCase().replace(/,/g, '.').replace(/[″”]/g, ' pulgadas ');
+  const range = text.match(/(\d+(?:\.\d+)?)\s*(?:pulgadas?|inch(?:es)?|in|mm|milimetros?)?\s*(?:a|hasta|[-–—])\s*(\d+(?:\.\d+)?)/i);
+  if (!range || /½|¼|¾|\//.test(text)) return null;
+  const combined = normalize(text + ' ' + unit);
+  const factor = /\b(mm|milimetros?)\b/.test(combined) && !/pulgada|inch/.test(combined) ? 1 / 25.4 : /pulgada|inch|\bin\b/.test(combined) ? 1 : null;
+  return factor === null ? null : [Number(range[1]) * factor, Number(range[2]) * factor];
+}
+
 @Injectable()
-export class CatalogLookupService {
-  private readonly index: Catalog | null;
-  constructor(@Inject('APP_CONFIG') config: AppConfig) {
-    try { this.index = parseIndex(JSON.parse(readFileSync(config.catalogIndexPath, 'utf8'))); }
+export class CatalogLookupService implements OnModuleInit {
+  private index: Catalog | null = null;
+  private readonly publishedDescriptions = new Map<string, { code: string; description: string; details: { name: string; brand: string; group: string; use: string; verify: string }; specifications: { label: string; value: string; verification: 'unverified' }[] }>();
+  constructor(@Inject('APP_CONFIG') private readonly config: AppConfig) {
+    try { if (!config.catalogIndexSpacesKey) this.index = parseIndex(JSON.parse(readFileSync(config.catalogIndexPath, 'utf8'))); }
     catch { this.index = null; }
+    try {
+      const catalog = JSON.parse(readFileSync(resolve(__dirname, '../../web/src/catalogo.json'), 'utf8'));
+      if (Array.isArray(catalog.products)) for (const product of catalog.products) {
+        if (typeof product.id === 'string' && typeof product.sku === 'string') this.publishedDescriptions.set(product.id, { code: product.sku, description: typeof product.description === 'string' ? product.description.trim() : '', details: { name: String(product.name || '').slice(0, 200), brand: String(product.brand || '').slice(0, 120), group: String(product.group || '').slice(0, 120), use: String(product.use || '').slice(0, 500), verify: String(product.verify || '').slice(0, 500) }, specifications: Array.isArray(product.specifications) ? product.specifications.filter((item: unknown) => Array.isArray(item) && typeof item[0] === 'string' && typeof item[1] === 'string').slice(0, 20).map((item: string[]) => ({ label: item[0].slice(0, 120), value: item[1].slice(0, 240), verification: 'unverified' as const })) : [] });
+      }
+    } catch { /* Standalone API deployments can use the indexed catalog description. */ }
+  }
+
+  async onModuleInit(): Promise<void> {
+    if (!this.config.catalogIndexSpacesKey) return;
+    try {
+      const { client, bucket } = spacesClient(process.env);
+      try {
+        const result = await client.send(new GetObjectCommand({ Bucket: bucket, Key: this.config.catalogIndexSpacesKey }), { abortSignal: AbortSignal.timeout(15000) });
+        const maxBytes = 20 * 1024 * 1024;
+        if (!result.Body || (result.ContentLength !== undefined && result.ContentLength > maxBytes)) throw new Error('unavailable');
+        const chunks: Buffer[] = []; let size = 0;
+        for await (const chunk of result.Body as AsyncIterable<Uint8Array>) { size += chunk.length; if (size > maxBytes) throw new Error('unavailable'); chunks.push(Buffer.from(chunk)); }
+        this.index = parseIndex(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } finally { client.destroy(); }
+    } catch { this.index = null; }
+  }
+
+  isAvailable(): boolean { return this.index !== null; }
+
+  private outputProduct(product: Product): ProductResult {
+    const output = outputProduct(product);
+    const published = this.publishedDescriptions.get(product.productId);
+    if (published?.code === product.code) { if (published.description) output.catalogDescription = { excerpt: published.description.slice(0, 5000), source: 'catalog' }; output.publishedSpecifications = published.specifications; output.publishedDetails = published.details; }
+    return output;
   }
 
   productContext(productId: string): ProductResult | null {
     const product = this.index?.products.find((item) => item.productId === productId);
-    return product ? outputProduct(product) : null;
+    return product ? this.outputProduct(product) : null;
   }
 
   lookupWithContext(query: string, specification?: string, productId?: string): LookupResult {
@@ -124,18 +193,37 @@ export class CatalogLookupService {
       if (scored.length) candidates = scored.filter((x) => x.score === scored[0].score).slice(0, 8).map((x) => x.p);
     }
     if (!candidates.length) return { outcome: 'insufficient_evidence', reason: 'No se encontró un producto con evidencia suficiente.' };
-    if (candidates.length > 1) return { outcome: 'ambiguous', candidates: candidates.map(outputProduct), clarification: '¿Qué diámetro, material y tipo de trabajo necesita? Indique también el modelo o código si lo conoce.' };
+    if (candidates.length > 1) return { outcome: 'ambiguous', candidates: candidates.map((p) => this.outputProduct(p)), clarification: '¿Qué diámetro, material y tipo de trabajo necesita? Indique también el modelo o código si lo conoce.' };
     const product = candidates[0];
     const facts = verifiedEvidence(product, this.index.documents.find((d) => d.key === product.documentKey));
     const requested = normalize(specification ?? '');
     const textForSpec = requested || q.replace(normalize(product.code), '').replace(normalize(product.model), '');
-    const rangeRequested = /\b(rangos?|capacidades|capacidad|diametros?|medidas?|pulgadas?|trabajo|rango de trabajo)\b/.test(textForSpec);
-    const otherSpecRequested = /\b(velocidad|potencia|peso|presion|consumo|espesor|voltaje|especificacion)\b/.test(textForSpec);
-    const specRequested = !!requested || rangeRequested || otherSpecRequested;
+    const kinds = requestedKinds(textForSpec);
+    const specRequested = !!requested || kinds.length > 0;
     if (specRequested) {
-      if (rangeRequested && !otherSpecRequested && facts.length) return { outcome: 'technical_answer', product: outputProduct(product), answer: facts[0] };
-      return { outcome: 'insufficient_evidence', product: outputProduct(product), reason: 'La especificación solicitada no está verificada para este modelo o variante.' };
+      const output = this.outputProduct(product);
+      if (kinds.length !== 1) return { outcome: 'insufficient_evidence', product: output, reason: 'No se puede confirmar cada especificación solicitada para esta variante.' };
+      const kind = kinds[0];
+      const verified = kind === 'diameter' ? facts.find((fact) => fact.field === 'model_specific_working_range') : undefined;
+      const published = catalogFact(output, kind, textForSpec);
+      if (verified && published) {
+        const pdfRange = comparableRange(verified.value, verified.unit), catalogRange = comparableRange(published.value);
+        if (!pdfRange || !catalogRange) return { outcome: 'insufficient_evidence', product: output, reason: 'No se pueden comparar con seguridad las unidades o el alcance de las fuentes.' };
+        if (Math.abs(pdfRange[0] - catalogRange[0]) > 0.02 || Math.abs(pdfRange[1] - catalogRange[1]) > 0.02) return { outcome: 'conflicting_evidence', product: output, answer: verified, catalogValue: published, reason: 'Los rangos difieren; confirme la variante y el alcance de cada fuente.' };
+      }
+      const requestedMm = /\b(mm|milimetros?)\b/.test(normalize(query + ' ' + (specification || '')));
+      if (verified) {
+        if (requestedMm) { const range = comparableRange(verified.value, verified.unit); if (!range) return { outcome: 'insufficient_evidence', product: output, reason: 'No se pudo convertir de forma fiable la unidad solicitada.' }; return { outcome: 'technical_answer', product: output, answer: { ...verified, value: range.map(n => Number((n * 25.4).toFixed(1))).join('–'), unit: 'mm' } }; }
+        return { outcome: 'technical_answer', product: output, answer: verified };
+      }
+      if (published) {
+        const requestedInches = /\b(pulgadas?|inches|inch)\b/.test(normalize(query + ' ' + (specification || '')));
+        if (requestedInches && /\bmm\b|milimetros?/.test(normalize(published.value)) && !/pulgadas?|inch/.test(normalize(published.value))) { const range = comparableRange(published.value); if (!range) return { outcome: 'insufficient_evidence', product: output, reason: 'No se pudo convertir de forma fiable la unidad solicitada.' }; return { outcome: 'catalog_answer', product: output, answer: { ...published, value: range.map(n => Number(n.toFixed(2))).join('–') + ' pulgadas', requiresConfirmation: true } }; }
+        if (requestedMm && !/\bmm\b|milimetros?/.test(normalize(published.value))) { const range = comparableRange(published.value); if (!range) return { outcome: 'insufficient_evidence', product: output, reason: 'No se pudo convertir de forma fiable la unidad solicitada.' }; return { outcome: 'catalog_answer', product: output, answer: { ...published, value: range.map(n => Number((n * 25.4).toFixed(1))).join('–') + ' mm', requiresConfirmation: true } }; }
+        return { outcome: 'catalog_answer', product: output, answer: { ...published, requiresConfirmation: true } };
+      }
+      return { outcome: 'insufficient_evidence', product: output, reason: 'La especificación solicitada no está disponible para este modelo o variante.' };
     }
-    return { outcome: 'product_match', product: outputProduct(product), verifiedFacts: facts };
+    return { outcome: 'product_match', product: this.outputProduct(product), verifiedFacts: facts };
   }
 }

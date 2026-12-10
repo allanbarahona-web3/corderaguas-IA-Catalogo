@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const { company, sectors, products } = JSON.parse(
@@ -6,6 +6,13 @@ const { company, sectors, products } = JSON.parse(
 );
 const dist = new URL('./dist/', import.meta.url);
 const voicePreview = process.env.CATALOG_VOICE_PREVIEW === 'true';
+const apiUrl = process.env.PUBLIC_API_URL || '';
+if (apiUrl) {
+  let parsed;
+  try { parsed = new URL(apiUrl); } catch { throw new Error('PUBLIC_API_URL must be an HTTPS origin'); }
+  const local = parsed.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(parsed.hostname);
+  if ((!local && parsed.protocol !== 'https:') || parsed.origin !== apiUrl) throw new Error('PUBLIC_API_URL must be an HTTPS origin without paths, credentials or trailing slash');
+}
 const catalogOrigin = 'https://catalogo.costarica.lambtech.us';
 const socialImage = { path: '/assets/corderaguas-social.jpg', width: 1200, height: 630 };
 const squareSocialImage = { path: '/assets/corderaguas-compartir.jpg', width: 800, height: 800 };
@@ -140,7 +147,8 @@ function quoteButton(product, label = 'Añadir a cotización') {
 function base({ title, description, content, active, path, hasVideo = false, voiceProductId = '', shareTitle = title + ' · Corderaguas', image = socialImage }) {
   const shareUrl = new URL(path, catalogOrigin).href;
   const shareImage = new URL(image.path, catalogOrigin).href;
-  const policy = hasVideo ? csp + '; frame-src ' + (voicePreview ? "'self' " : '') + 'https://www.youtube-nocookie.com' : csp;
+  const frameOrigins = [...(voicePreview ? ["'self'", ...(apiUrl ? [apiUrl] : [])] : []), ...(hasVideo ? ['https://www.youtube-nocookie.com'] : [])];
+  const policy = frameOrigins.length ? csp + '; frame-src ' + [...new Set(frameOrigins)].join(' ') : csp;
   const voiceProducts = voicePreview ? escape(JSON.stringify(Object.fromEntries(products.map(p => [p.id, { name: p.name, brand: p.brand, code: p.sku, group: p.group, path: productPath(p) }])))) : '';
   return `<!doctype html>
 <html lang="es-CR">
@@ -172,7 +180,7 @@ function base({ title, description, content, active, path, hasVideo = false, voi
 <script type="module" src="/assets/site.js?v=${assetVersion}"></script>
 ${voicePreview ? '<link rel="stylesheet" href="/assets/voice.css"><script type="module" src="/assets/voice.js"></script>' : ''}
 </head>
-<body${voicePreview ? ` data-voice-products="${voiceProducts}" data-voice-context="${escape(voiceProductId)}"` : ''}>
+<body${voicePreview ? ` data-voice-products="${voiceProducts}" data-voice-context="${escape(voiceProductId)}" data-voice-whatsapp="${escape(quoteWhatsApp || '')}" data-voice-api="${escape(apiUrl)}"` : ''}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="shell header-inner">
   ${logo()}
@@ -189,13 +197,16 @@ ${voicePreview ? '<link rel="stylesheet" href="/assets/voice.css"><script type="
   <p>Equipos y soluciones para proyectos en Costa Rica.</p>
 </div></footer>
 ${whatsAppLink()}
-${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open aria-haspopup="dialog" aria-controls="voice-panel">🎙 <span>Asistente</span></button>
+${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open aria-label="Abrir asistente de voz" aria-haspopup="dialog" aria-controls="voice-panel">🎙 <span>Asistente</span></button>
 <dialog class="voice-dialog" id="voice-panel" aria-labelledby="voice-title" data-voice-dialog>
-  <div class="voice-dialog-heading"><h2 id="voice-title">¿Qué equipo necesitás?</h2><button type="button" class="icon-button" data-voice-close aria-label="Cerrar asistente">${icon('close', 20)}</button></div>
-  <p class="voice-permission" role="status" data-voice-error></p>
-  <iframe title="Asistente de voz" data-voice-frame src="/voice" allow="microphone"></iframe>
-  <div class="voice-results" data-voice-results></div>
-  <div class="voice-proposal" data-voice-proposal hidden><p data-voice-proposal-text></p><button class="button button-primary" type="button" data-voice-confirm disabled>Agregar a mi cotización</button></div>
+  <div class="voice-dialog-heading"><h2 id="voice-title">Asistente de Corderaguas</h2><button type="button" class="voice-toggle" data-voice-toggle aria-expanded="false" aria-controls="voice-options">Ver controles</button><button type="button" class="icon-button" data-voice-close aria-label="Terminar y cerrar asistente">${icon('close', 20)}</button></div>
+  <p class="voice-permission" role="status" data-voice-error></p><button class="voice-retry" type="button" data-voice-retry hidden>Volver a intentar</button>
+  <p class="voice-warning" role="status" data-voice-warning hidden>Quedan 20 segundos de conversación.</p>
+  <iframe title="Asistente de voz" data-voice-frame src="${apiUrl ? 'about:blank' : '/voice'}" allow="microphone"></iframe>
+  <button class="voice-bubble" type="button" data-voice-bubble aria-label="Abrir controles del asistente de voz" aria-controls="voice-options"></button>
+  <div id="voice-options"><div class="voice-results" data-voice-results></div>
+  ${quoteWhatsApp ? '<a class="button button-secondary voice-handoff" data-voice-handoff hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' : ''}
+  <div class="voice-proposal" data-voice-proposal hidden><p data-voice-proposal-text></p><button class="button button-primary" type="button" data-voice-confirm disabled>Agregar a mi cotización</button></div></div>
 </dialog>` : ''}
 <dialog class="quote-dialog" id="cotizacion" aria-labelledby="quote-title" data-quote-dialog data-product-codes="${quoteCodes}">
   <div class="quote-panel">
@@ -448,7 +459,7 @@ function productPage(product) {
             </div>
             ${product.technicalSheet || product.youtubeId ? `<div class="detail-resource-actions">
               ${product.technicalSheet ? `<a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}" target="_blank" rel="noopener noreferrer">${icon('document', 16)} Abrir PDF</a>
-              <a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}" download target="_blank" rel="noopener noreferrer">${icon('download', 16)} Descargar PDF</a>` : ''}
+              <a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}?download=1" target="_blank" rel="noopener noreferrer">${icon('download', 16)} Descargar PDF</a>` : ''}
               ${product.youtubeId ? productVideoAction(product) : ''}
             </div>` : ''}
           </div>
@@ -488,22 +499,8 @@ async function page(path, html) {
 await mkdir(dist, { recursive: true });
 await cp(new URL('./src/manifest.webmanifest', import.meta.url), new URL('manifest.webmanifest', dist));
 await cp(new URL('./src/assets/', import.meta.url), new URL('assets/', dist), { recursive: true });
-const technicalSheets = new Set(products.map(product => product.technicalSheet).filter(Boolean));
-if (technicalSheets.size) {
-  const destination = new URL('fichas-tecnicas/', dist);
-  await mkdir(destination, { recursive: true });
-  await Promise.all([...technicalSheets].map(async filename => {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.pdf$/.test(filename)) {
-      throw new Error('Nombre de ficha técnica inválido: ' + filename);
-    }
-    const source = new URL('./src/technical-sheets/' + filename, import.meta.url);
-    const content = await readFile(source);
-    if (content.toString('ascii', 0, 5) !== '%PDF-') {
-      throw new Error('La ficha técnica debe ser un PDF: ' + filename);
-    }
-    await writeFile(new URL(filename, destination), content);
-  }));
-}
+// Remove output from earlier builds that embedded private source PDFs.
+await rm(new URL('fichas-tecnicas/', dist), { recursive: true, force: true });
 await Promise.all([
   page('/', homePage('/')),
   page('/compartir/', homePage('/compartir/', squareSocialImage)),

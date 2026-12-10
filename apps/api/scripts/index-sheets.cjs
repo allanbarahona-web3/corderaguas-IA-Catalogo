@@ -68,7 +68,7 @@ function buildIndex(manifestPath) {
 if (require.main === module) {
   try {
     const [manifest, output, ...extra] = process.argv.slice(2);
-    if (!manifest || !output || extra.length) fail('Usage: npm run index:sheets -- <manifest.json> <output.json>');
+    if (!manifest || !output || extra.length) fail('Usage: pnpm run index:sheets <manifest.json> <output.json>');
     const result = JSON.stringify(buildIndex(resolve(manifest)), null, 2) + '\n';
     const target = resolve(output);
     const temp = `${target}.${process.pid}.tmp`;

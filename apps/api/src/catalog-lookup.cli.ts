@@ -6,7 +6,7 @@ import { CatalogLookupService } from './catalog-lookup.service';
 
 async function main(): Promise<void> {
   const [query, specification] = process.argv.slice(2);
-  if (!query || process.argv.length > 4) { console.error('Usage: npm run lookup -- "query" ["specification"]'); process.exitCode = 1; return; }
+  if (!query || process.argv.length > 4) { console.error('Usage: pnpm run lookup "query" ["specification"]'); process.exitCode = 1; return; }
   const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
   try {
     const result = app.get(CatalogLookupService).lookup(query, specification);

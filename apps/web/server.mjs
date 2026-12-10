@@ -34,6 +34,15 @@ createServer(async (request, response) => {
 
   try {
     const { pathname, search } = new URL(request.url, 'http://' + host);
+    if (pathname.startsWith('/fichas-tecnicas/')) {
+      const origin = new URL(process.env.PUBLIC_API_URL || 'http://127.0.0.1:3000');
+      if (origin.origin !== (process.env.PUBLIC_API_URL || 'http://127.0.0.1:3000') || (origin.protocol !== 'https:' && !(origin.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(origin.hostname)))) throw new Error('Invalid API origin');
+      const upstream = await fetch(new URL(pathname + search, origin), { redirect: 'manual', signal: AbortSignal.timeout(5000) });
+      const location = upstream.headers.get('location');
+      if (upstream.status === 302 && location && new URL(location).protocol === 'https:') response.writeHead(302, { ...headers, 'Cache-Control': 'no-store', Location: location }).end();
+      else response.writeHead(upstream.status === 404 ? 404 : 503, { ...headers, 'Cache-Control': 'no-store' }).end();
+      return;
+    }
     const file = path.resolve(root, '.' + decodeURIComponent(pathname));
     if (file !== root && !file.startsWith(root + path.sep)) {
       response.writeHead(404, headers).end('Página no encontrada');

@@ -82,3 +82,48 @@ test('detail-page context resolves a follow-up but does not override another exp
   assert.equal(service.lookupWithContext('quiero ROT-004', undefined, id).product.code, 'ROT-004');
   assert.equal(service.productContext('unknown'), null);
 }));
+
+
+test('current product resolves its published catalog description and does not invent specifications', () => {
+  const data = fixture();
+  data.products.push({ productId: 'apator-ultrimis', code: 'APA-001', model: 'Ultrimis', searchText: 'Medidor de agua', catalogDescription: 'Medición de agua por abonado.', manufacturerSearchText: '', documentKey: null, manufacturerReference: null, sourcePages: [], verification: { status: 'unverified', flags: [], verifiedFacts: [] } });
+  withService(data, service => {
+    const result = service.lookupWithContext('¿Qué hace?', undefined, 'apator-ultrimis');
+    assert.equal(result.outcome, 'product_match');
+    assert.equal(result.product.productId, 'apator-ultrimis');
+    assert.match(result.product.catalogDescription.excerpt, /ultrasonido.*volumen y el caudal/i);
+    assert.equal(service.lookupWithContext('¿Cuál es la presión máxima?', 'presión máxima', 'apator-ultrimis').outcome, 'insufficient_evidence');
+  });
+});
+
+test('published product specifications are available with an unverified label', () => {
+  const data = fixture();
+  data.products[1].productId = 'rothenberger-rogroover-portatil-56509';
+  withService(data, service => {
+    const result = service.lookupWithContext('¿Qué pulgadas admite?', 'diámetro', 'rothenberger-rogroover-portatil-56509');
+    assert.equal(result.outcome, 'catalog_answer');
+    assert.equal(result.product.code, 'ROT-004');
+    const range = result.product.publishedSpecifications.find(item => item.label === 'Rango estándar documentado');
+    assert.deepEqual(range, { label: 'Rango estándar documentado', value: '2″ a 6″', verification: 'unverified' });
+  });
+});
+
+
+test('first answer compares variant sources, handles catalog-only and conflicting values', () => withService(fixture(), service => {
+  const first = service.lookup('¿Qué diámetros admite la ROT-002?');
+  assert.equal(first.outcome, 'technical_answer');
+  assert.equal(first.answer.value, '2–6');
+  assert.equal(first.answer.unit, 'pulgadas');
+  assert.equal(first.answer.citation.viewerPage, 1);
+  const mm = service.lookup('¿Qué diámetro en mm admite la ROT-002?');
+  assert.equal(mm.answer.value, '50.8–152.4');
+  assert.equal(mm.answer.unit, 'mm');
+  const id = 'rothenberger-hand-roll-groover';
+  const published = service.publishedDescriptions.get(id);
+  service.publishedDescriptions.set(id, { ...published, specifications: [{ label: 'Rango estándar documentado', value: '3″ a 8″', verification: 'unverified' }] });
+  const conflict = service.lookup('¿Qué diámetros admite la ROT-002?');
+  assert.equal(conflict.outcome, 'conflicting_evidence');
+  assert.equal(conflict.answer.value, '2–6');
+  assert.equal(conflict.catalogValue.value, '3″ a 8″');
+  assert.equal(service.lookup('ROT-002', 'espesor').outcome, 'insufficient_evidence');
+}));

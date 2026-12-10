@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "npm run build && node server.mjs"
+    "build": "node --env-file-if-exists=.env build.mjs",
+    "start": "pnpm run build && node --env-file-if-exists=.env server.mjs"
   }
 }

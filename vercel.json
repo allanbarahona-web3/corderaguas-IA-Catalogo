@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/fichas-tecnicas/:filename", "destination": "/api/technical-sheet/:filename" }
+  ]
+}

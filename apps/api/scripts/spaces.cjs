@@ -33,6 +33,6 @@ async function main() {
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, await result.Body.transformToByteArray(), { flag: 'wx', mode: 0o600 });
     console.log(`Downloaded to ${target}`);
-  } else throw new Error('Usage: npm run spaces:list OR npm run spaces:download -- <object-key> <local-data/path>');
+  } else throw new Error('Usage: pnpm run spaces:list OR pnpm run spaces:download <object-key> <local-data/path>');
 }
 main().catch((err) => { console.error(`Spaces operation failed: ${err.name}: ${err.message}`); process.exitCode = 1; });
