@@ -1849,6 +1849,267 @@
       ],
       "technicalSheet": "sebakmt-udm-300e.pdf",
       "sku": "SEB-003"
+    },
+    {
+      "id": "rothenberger-super-cut",
+      "brand": "ROTHENBERGER",
+      "model": "SUPER CUT",
+      "name": "Roscadora manual SUPER CUT",
+      "group": "Roscado",
+      "use": "Roscado manual de tubería.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "tarraja tarrajas roscar rosca roscado",
+      "description": "Tarraja manual de carraca con cabezales intercambiables y palanca desplazada para trabajar en espacios reducidos. Seleccione el juego y tipo de rosca según la referencia.",
+      "specifications": [
+        [
+          "Juegos BSPT R",
+          "070780X: ½, ¾ y 1″; 070781X: ½ a 1¼″; 070790X: ⅜ a 1¼″; 070891X: ⅜ a 2″; 070892X: ½ a 2″; 070894X: 1 a 2″"
+        ],
+        [
+          "Juegos NPT",
+          "070903X: ½, ¾ y 1″; 070901X: ½ a 1¼″; 070904X: ⅜ a 2″; 070905X: ½ a 2″"
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-super-cut.pdf",
+      "sku": "ROT-013",
+      "manufacturerReference": "070780X · 070781X · 070790X · 070891X · 070892X · 070894X · 070903X · 070901X · 070904X · 070905X"
+    },
+    {
+      "id": "rothenberger-ropower-50r",
+      "brand": "ROTHENBERGER",
+      "model": "ROPOWER 50R",
+      "name": "Roscadora estacionaria ROPOWER 50R",
+      "group": "Roscado",
+      "use": "Roscado estacionario de tubería.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "tarraja tarrajas roscar rosca roscado",
+      "description": "Roscadora estacionaria con cabezal automático, alimentación automática de aceite, cortatubos y escariador. Incluye patas y soporte plegable con ruedas.",
+      "specifications": [
+        [
+          "Rosca BSPT",
+          "½–2″"
+        ],
+        [
+          "Referencia y voltaje",
+          "56045: 110 V"
+        ],
+        [
+          "Velocidades",
+          "Una"
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-rosca-estacionarias.pdf",
+      "sku": "ROT-014",
+      "manufacturerReference": "56045 (110 V)"
+    },
+    {
+      "id": "rothenberger-supertronic-3se",
+      "brand": "ROTHENBERGER",
+      "model": "SUPERTRONIC 3SE",
+      "name": "Roscadora estacionaria SUPERTRONIC 3SE",
+      "group": "Roscado",
+      "use": "Roscado estacionario de tubería.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "tarraja tarrajas roscar rosca roscado",
+      "description": "Roscadora estacionaria con alimentación automática de aceite, dos cabezales manuales, tres juegos de peines, cortatubos, escariador y patas.",
+      "specifications": [
+        [
+          "Rosca BSPT",
+          "½–3″"
+        ],
+        [
+          "Referencias y voltaje",
+          "56253: 110 V; 56250: 230 V"
+        ],
+        [
+          "Velocidades",
+          "Una"
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-rosca-estacionarias.pdf",
+      "sku": "ROT-015",
+      "manufacturerReference": "56253 (110 V) · 56250 (230 V)"
+    },
+    {
+      "id": "rothenberger-supertronic-4se-auto",
+      "brand": "ROTHENBERGER",
+      "model": "SUPERTRONIC 4SE Auto",
+      "name": "Roscadora estacionaria SUPERTRONIC 4SE Auto",
+      "group": "Roscado",
+      "use": "Roscado estacionario de tubería.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "tarraja tarrajas roscar rosca roscado",
+      "description": "Roscadora estacionaria con alimentación automática de aceite, dos cabezales automáticos, tres juegos de peines, cortatubos, escariador y patas.",
+      "specifications": [
+        [
+          "Rosca BSPT",
+          "½–4″"
+        ],
+        [
+          "Referencias y voltaje",
+          "56475: 110 V; 56465: 230 V"
+        ],
+        [
+          "Velocidades",
+          "22 y 50 rpm"
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-rosca-estacionarias.pdf",
+      "sku": "ROT-016",
+      "manufacturerReference": "56475 (110 V) · 56465 (230 V)"
+    },
+    {
+      "id": "rothenberger-ronol",
+      "brand": "ROTHENBERGER",
+      "model": "RONOL / RONOL SYN",
+      "name": "Fluido de corte RONOL / RONOL SYN",
+      "group": "Roscado",
+      "use": "Lubricación y enfriamiento para roscado y corte.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "",
+      "description": "Fluido de corte para roscado manual o con máquina. RONOL es de base mineral; RONOL SYN es sintético. Confirme la aplicación y presentación antes de solicitarlo.",
+      "specifications": [
+        [
+          "RONOL mineral",
+          "65008: aerosol 600 ml; 65010: 5 l; 65011: barril 210 l"
+        ],
+        [
+          "RONOL SYN sintético",
+          "65013: aerosol 600 ml; 65015: 5 l"
+        ],
+        [
+          "Instalaciones de agua potable",
+          "La ficha indica que el aceite mineral no está permitido; verifique la normativa aplicable."
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-ronol.pdf",
+      "sku": "ROT-017",
+      "manufacturerReference": "65008 · 65010 · 65011 · 65013 · 65015"
+    },
+    {
+      "id": "rothenberger-rolot",
+      "brand": "ROTHENBERGER",
+      "model": "ROLOT",
+      "name": "Varillas de soldadura fuerte ROLOT",
+      "group": "Roscado",
+      "use": "Unión de metales mediante soldadura fuerte.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "",
+      "description": "Varillas para soldadura fuerte en distintas aleaciones y presentaciones. Seleccione la referencia según los metales y la aplicación.",
+      "specifications": [
+        [
+          "S 2 CuP 279",
+          "Ag 2 / Cu 91,8 / P 6,2 %; 40212: 2×2 mm; 40213: 3×3 mm; caja 1 kg"
+        ],
+        [
+          "S 5",
+          "40502: 2×2 mm, caja 1 kg; composición no indicada en la ficha"
+        ],
+        [
+          "S 5 CuP 281",
+          "40005: Ag 5 / Cu 89 / P 6 %; 2×2 mm, caja 1 kg"
+        ],
+        [
+          "S15 CuP 284",
+          "40015: Ag 15 / Cu 80 / P 5 %; 2×2 mm, caja 1 kg"
+        ],
+        [
+          "S 34 Cu U, Ag 134",
+          "Ag 34 / Cu 36 / Zn 27,5 / Sn 2,5 %; 44915: 100 g; 44916: 250 g; 44917: 1 kg"
+        ],
+        [
+          "S 45 Cu / S 45 Cu U, Ag 145",
+          "Ag 45 / Cu 27 / Zn 25,5 / Sn 2,5 %; 45055: 100 g; 45056: 250 g"
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-rolot.pdf",
+      "sku": "ROT-018",
+      "manufacturerReference": "40212 · 40213 · 40502 · 40005 · 40015 · 44915 · 44916 · 44917 · 45055 · 45056"
+    },
+    {
+      "id": "rothenberger-roloc-plus-hd",
+      "brand": "ROTHENBERGER",
+      "model": "ROLOC PLUS HD",
+      "name": "Localizador de sondas ROLOC PLUS HD",
+      "group": "Inspección y destape",
+      "use": "Localización de sondas y cabezales de cámara.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "ferreterias"
+      ],
+      "photo": "",
+      "verify": "Confirmar referencia, aplicación y disponibilidad.",
+      "aliases": "",
+      "description": "Localizador para complementar la cámara ROCAM Mini HD (ROT-006). Permite localizar el cabezal y medir profundidad con frecuencias seleccionables.",
+      "specifications": [
+        [
+          "Frecuencias",
+          "512 Hz, 640 Hz, 50/60 Hz pasivo y 33 kHz activo/pasivo"
+        ],
+        [
+          "Medición de profundidad",
+          "1,5 m"
+        ],
+        [
+          "ROLOC PLUS HD",
+          "AMPShare 1000004132; CAS 1000003962"
+        ],
+        [
+          "Módulo ROCAM MINI HD, juego EU",
+          "AMPShare 1000004133; CAS 1000003963"
+        ],
+        [
+          "Módulo ROCAM MINI HD, sin batería",
+          "AMPShare 1000004137; CAS 1000003964"
+        ]
+      ],
+      "referenceUrls": [],
+      "technicalSheet": "rothenberger-roloc-plus-hd.pdf",
+      "sku": "ROT-019",
+      "manufacturerReference": "1000004132 · 1000003962 · 1000004133 · 1000003963 · 1000004137 · 1000003964"
     }
   ]
 }

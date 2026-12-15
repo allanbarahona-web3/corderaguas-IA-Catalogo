@@ -68,7 +68,7 @@ async function buildCatalogIndex(catalog, config, verifiedManifest, readObject, 
     }
     return {
       productId: p.id, code: p.sku, model: p.model, documentKey: key,
-      searchText: [p.name, p.group, p.use].filter((value) => typeof value === 'string').join(' '),
+      searchText: [p.name, p.group, p.use, p.aliases].filter((value) => typeof value === 'string').join(' '),
       catalogDescription: typeof p.use === 'string' ? p.use : '',
       manufacturerSearchText: typeof p.manufacturerReference === 'string' ? p.manufacturerReference : '',
       manufacturerReference: sameSource ? verified.manufacturerReference : null,
