@@ -53,6 +53,7 @@ function initFilters(filters) {
     update();
   });
   group.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
   clear.addEventListener('click', () => {
     search.value = brand.value = group.value = '';
     updateFilterUrl(true);
@@ -68,6 +69,25 @@ for (const img of document.querySelectorAll('[data-image] img')) {
 }
 const filters = document.querySelector('[data-filters]');
 if (filters) initFilters(filters);
+
+const productBack = document.querySelector('[data-product-back]');
+if (productBack && document.referrer) {
+  try {
+    const previous = new URL(document.referrer);
+    const isIndustry = /^\/industrias\/.+\/$/.test(previous.pathname);
+    if (previous.origin === location.origin && (isIndustry || previous.pathname === '/catalogo/')) {
+      productBack.href = previous.pathname + previous.search + previous.hash;
+      productBack.querySelector('span').textContent = isIndustry ? 'Volver a la industria' : 'Volver al catálogo';
+      productBack.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || history.length <= 1) return;
+        event.preventDefault();
+        history.back();
+      });
+    }
+  } catch {
+    // Direct visits retain the catalog link.
+  }
+}
 
 const storageKey = 'corderaguas:cotizacion:v1';
 const dialog = document.querySelector('[data-quote-dialog]');

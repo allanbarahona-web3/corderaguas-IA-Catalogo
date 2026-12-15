@@ -252,9 +252,9 @@ function backHomeButton() {
   return `<a class="button button-secondary button-pill back-home" href="/">${icon('back', 17)} Volver al inicio</a>`;
 }
 
-function pageNavigation(links, name) {
+function pageNavigation(links, name, productDetail = false) {
   return `<div class="page-navigation">
-    ${backHomeButton()}
+    ${productDetail ? `<a class="button button-secondary button-pill back-home" href="/catalogo/" data-product-back>${icon('back', 17)} <span>Volver al catálogo</span></a>` : backHomeButton()}
     ${links.length ? `<nav class="breadcrumbs" aria-label="Ruta de navegación"><ol>
       ${links.map(([href, label]) => `<li><a href="${href}">${escape(label)}</a></li>`).join('')}
       <li aria-current="page">${escape(name)}</li>
@@ -442,7 +442,7 @@ function productPage(product) {
   return base({
     path: productPath(product), title: product.name, description: product.brand + '. ' + product.use, voiceProductId: product.id, hasVideo: Boolean(product.youtubeId && product.youtubeEmbed !== false),
     content: `<div class="shell detail-wrap">
-      ${pageNavigation([['/catalogo/', 'Catálogo']], product.name)}
+      ${pageNavigation([['/catalogo/', 'Catálogo']], product.name, true)}
       <section class="detail">
         ${image({ ...product, photo: product.cardPhoto || product.photo }, true, 'detail-image')}
         <div class="detail-body">
