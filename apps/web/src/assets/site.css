@@ -94,6 +94,8 @@ h1, h2, h3 { line-height: 1.1; }
   display: block; grid-area: 1 / 1; width: 100%; height: 100%;
   object-fit: contain; padding: clamp(12px, 2.4vw, 30px); position: absolute; inset: 0;
 }
+.product-card .product-image { aspect-ratio: 1.25; }
+.product-card .product-image img { padding: clamp(6px, 1vw, 12px); }
 .model-placeholder { grid-area: 1 / 1; text-align: center; padding: 14px; color: var(--muted); font-weight: 750; font-size: clamp(.9rem, 1.45vw, 1.2rem); overflow-wrap: anywhere; }
 .product-image:has(img) .model-placeholder { visibility: hidden; }
 .product-image img { color: var(--brand-blue); font-size: .8rem; }

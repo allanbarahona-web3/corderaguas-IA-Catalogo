@@ -283,7 +283,7 @@ function productCard(product) {
   const search = [product.brand, product.name, product.model, product.sku, product.manufacturerReference, product.manufacturerModel, product.group, product.use, product.aliases,
     ...product.sectors.map(id => byId.get(id).name + ' ' + byId.get(id).audience)].join(' ');
   return `<article class="product-card" data-card data-brand="${escape(product.brand)}" data-group="${escape(product.group)}" data-search="${escape(search)}">
-    ${image(product)}
+    ${image({ ...product, photo: product.cardPhoto || product.photo })}
     <div class="product-card-body">
       <p class="product-brand">${escape(product.brand)} <span>·</span> ${escape(product.group)}</p>
       <h3><a class="product-card-link" href="${productPath(product)}">${escape(product.name)}</a></h3>
@@ -336,7 +336,10 @@ const homePage = (path, image) => base({
       sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
     <div class="shell hero-layout">
       <div><h1>Equipos para agua,<br class="hero-break"> gas e <em>instalaciones.</em></h1>
-        <div class="hero-actions"><a class="button button-primary button-pill" href="/catalogo/">Ver catálogo</a><a class="button button-ghost button-pill" href="#industrias">Explorar por industria</a></div>
+        <div class="hero-actions">
+          <a class="button button-primary button-pill" href="#industrias">Explorar por industria</a>
+          ${quoteWhatsApp ? '<a class="button button-ghost button-pill" href="#asesoria">Contactanos</a>' : ''}
+        </div>
       </div>
     </div>
   </section>
