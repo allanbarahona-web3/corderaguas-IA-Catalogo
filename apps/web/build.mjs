@@ -444,7 +444,7 @@ function productPage(product) {
     content: `<div class="shell detail-wrap">
       ${pageNavigation([['/catalogo/', 'Catálogo']], product.name)}
       <section class="detail">
-        ${image(product, true, 'detail-image')}
+        ${image({ ...product, photo: product.cardPhoto || product.photo }, true, 'detail-image')}
         <div class="detail-body">
           <p class="product-brand">${escape(product.brand)} <span>·</span> ${escape(product.group)}</p>
           <h1>${escape(product.name)}</h1>
