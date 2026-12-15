@@ -179,8 +179,12 @@ export class CatalogLookupService implements OnModuleInit {
       const refs = normalize(`${p.manufacturerSearchText} ${p.manufacturerReference ?? ''}`).split(' ').filter((ref) => ref.length >= 4 && /\d/.test(ref));
       return tokenMatch(q, code) || tokenMatch(q, compactCode) || refs.some((ref) => tokenMatch(q, ref));
     });
-    const exactModels = this.index.products.filter((p) => tokenMatch(q, p.model) || normalize(p.productId) === q);
-    let candidates = identifiers.length ? identifiers : exactModels;
+    const matchingModels = this.index.products.filter((p) => tokenMatch(q, p.model) || normalize(p.productId) === q);
+    const fullModels = matchingModels.filter((p) => normalize(p.model) === q || normalize(p.productId) === q);
+    const exactModels = fullModels.length ? fullModels : matchingModels;
+    const modelPrefix = q.split(' ').length >= 2 && /\d/.test(q)
+      ? this.index.products.filter((p) => normalize(p.model).startsWith(q + ' ')) : [];
+    let candidates = identifiers.length ? identifiers : exactModels.length ? exactModels : modelPrefix;
     if (!candidates.length) {
       const aliases: Record<string, string[]> = { canal: ['ranur', 'groov'], ranura: ['ranur', 'groov'], ranurar: ['ranur', 'groov'], acople: ['union', 'acople', 'groov', 'ranur'], acoplar: ['union', 'groov', 'ranur'], tuberia: ['tubo', 'tuberia', 'pipe'], tubo: ['tubo', 'tuberia', 'pipe'], rosca: ['rosc', 'thread'], roscar: ['rosc', 'thread'], fuga: ['fuga', 'leak'], valvula: ['valvula', 'valve'], bomba: ['bomba', 'pump'] };
       const stop = new Set(['para', 'hacerle', 'hacer', 'ponerle', 'poner', 'ocupo', 'quiero', 'necesito', 'del', 'las', 'los', 'una', 'con', 'que', 'por', 'tubo', 'tuberia']);

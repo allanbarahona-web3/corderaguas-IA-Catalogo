@@ -127,3 +127,16 @@ test('first answer compares variant sources, handles catalog-only and conflictin
   assert.equal(conflict.catalogValue.value, '3″ a 8″');
   assert.equal(service.lookup('ROT-002', 'espesor').outcome, 'insufficient_evidence');
 }));
+
+test('exact variant model distinguishes overlapping product names', () => {
+  const data = fixture();
+  const variant = (code, model, ref) => ({ productId: `test-${code.toLowerCase()}`, code, model, searchText: 'bomba prueba presión', catalogDescription: 'Bomba de prueba.', manufacturerSearchText: ref, documentKey: null, manufacturerReference: null, sourcePages: [], verification: { status: 'unverified', flags: [], verifiedFacts: [] } });
+  data.products.push(variant('ROT-011', 'RP 50-S', '60200'), variant('ROT-020', 'RP 50-S INOX', '60203'));
+  withService(data, service => {
+    assert.deepEqual(service.lookup('RP 50').candidates.map(p => p.code).sort(), ['ROT-011', 'ROT-020']);
+    assert.equal(service.lookup('RP 50-S').product.code, 'ROT-011');
+    assert.equal(service.lookup('RP 50-S INOX').product.code, 'ROT-020');
+    assert.equal(service.lookup('60200').product.code, 'ROT-011');
+    assert.equal(service.lookup('60203').product.code, 'ROT-020');
+  });
+});

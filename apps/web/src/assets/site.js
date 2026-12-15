@@ -72,6 +72,7 @@ if (filters) initFilters(filters);
 const storageKey = 'corderaguas:cotizacion:v1';
 const dialog = document.querySelector('[data-quote-dialog]');
 const codes = new Map(Object.entries(JSON.parse(dialog.dataset.productCodes || '{}')));
+const details = new Map(Object.entries(JSON.parse(dialog.dataset.productDetails || '{}')));
 const list = dialog.querySelector('[data-quote-items]');
 const empty = dialog.querySelector('[data-quote-empty]');
 const actions = dialog.querySelector('[data-quote-actions]');
@@ -104,7 +105,9 @@ function quoteMessage() {
     '',
     ...Array.from(items.values(), item => {
       const code = codes.get(item.id);
-      return '• ' + (code ? '[' + code + '] ' : '') + item.brand + ' ' + item.name + ' — Cantidad: ' + item.quantity;
+      const product = details.get(item.id);
+      const reference = product?.manufacturerReference;
+      return '• ' + (code ? '[' + code + '] ' : '') + item.brand + ' ' + (product?.name || item.name) + (reference ? ' — Ref. fabricante: ' + reference : '') + ' — Cantidad: ' + item.quantity;
     }),
     '',
     'Gracias.',
@@ -137,8 +140,8 @@ function makeRow(item) {
   const remove = document.createElement('button');
 
   row.className = 'quote-row';
-  name.textContent = item.name;
-  brand.textContent = [item.brand, codes.get(item.id)].filter(Boolean).join(' · ');
+  name.textContent = details.get(item.id)?.name || item.name;
+  brand.textContent = [item.brand, codes.get(item.id), details.get(item.id)?.manufacturerReference && 'Ref. fabricante: ' + details.get(item.id).manufacturerReference].filter(Boolean).join(' · ');
   label.append(name, brand);
 
   quantity.type = 'number';

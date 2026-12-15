@@ -37,6 +37,7 @@ for (const product of products) {
   productCodes.set(product.id, product.sku);
 }
 const quoteCodes = escape(JSON.stringify(Object.fromEntries(productCodes)));
+const quoteDetails = escape(JSON.stringify(Object.fromEntries(products.map(product => [product.id, { name: product.name, manufacturerReference: product.manufacturerReference || '' }]))));
 const productPath = product => '/productos/' + product.id + '/';
 const sectorPath = sector => '/industrias/' + sector.id + '/';
 const sectorImage = sector => '/assets/sector-' + sector.id;
@@ -132,7 +133,7 @@ function whatsAppUrl(message) {
 function whatsAppLink(product) {
   if (!quoteWhatsApp) return '';
   const message = product
-    ? 'Hola, me interesa ' + product.brand + ' ' + product.model + ' (' + product.sku + '). ¿Me pueden dar más información o una cotización?'
+    ? 'Hola, me interesa ' + product.brand + ' ' + product.model + ' (' + product.sku + (product.manufacturerReference ? ', ref. fabricante ' + product.manufacturerReference : '') + '). ¿Me pueden dar más información o una cotización?'
     : 'Hola, quisiera consultar por el catálogo de Corderaguas.';
   const label = product ? 'Consultar por WhatsApp sobre ' + product.name : 'Chatear con Corderaguas por WhatsApp';
   const style = product ? 'button button-secondary button-pill' : 'chat-launcher';
@@ -208,7 +209,7 @@ ${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open a
   ${quoteWhatsApp ? '<a class="button button-secondary voice-handoff" data-voice-handoff hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' : ''}
   <div class="voice-proposal" data-voice-proposal hidden><p data-voice-proposal-text></p><button class="button button-primary" type="button" data-voice-confirm disabled>Agregar a mi cotización</button></div></div>
 </dialog>` : ''}
-<dialog class="quote-dialog" id="cotizacion" aria-labelledby="quote-title" data-quote-dialog data-product-codes="${quoteCodes}">
+<dialog class="quote-dialog" id="cotizacion" aria-labelledby="quote-title" data-quote-dialog data-product-codes="${quoteCodes}" data-product-details="${quoteDetails}">
   <div class="quote-panel">
     <div class="quote-heading">
       <h2 id="quote-title">Mi cotización</h2>
