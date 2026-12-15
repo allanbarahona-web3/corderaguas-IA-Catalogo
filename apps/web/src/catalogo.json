@@ -1610,20 +1610,20 @@
     {
       "id": "rothenberger-rp-50-s-rp-50-s-inox",
       "brand": "ROTHENBERGER",
-      "model": "RP 50-S / RP 50-S INOX",
-      "name": "Bomba de prueba RP 50-S / RP 50-S INOX",
+      "model": "RP 50-S",
+      "name": "Bomba de prueba RP 50-S",
       "group": "Pruebas de presión",
-      "use": "Equipo para pruebas de presión, según la aplicación.",
+      "use": "Pruebas de presión con depósito de acero recubierto con DURAMANT.",
       "sectors": [
         "electromecanica",
         "fontaneria",
         "edificios",
         "ferreterias"
       ],
-      "photo": "https://www.corderaguas.com/wp-content/uploads/2025/08/RP-50-S-1-300x300.png",
-      "verify": "Confirmar el modelo y los requisitos de la prueba.",
+      "photo": "/assets/products/rothenberger-rp-50-s.webp",
+      "verify": "Confirmar los requisitos de la prueba.",
       "aliases": " HVAC electromecánica",
-      "description": "Bomba manual para presurizar tuberías y recipientes durante una prueba de estanqueidad. El sistema de doble válvula permite ajustar la presión y verificar cómo se comporta durante la prueba.\n\nLa ficha presenta versiones estándar e inoxidable para ensayos en líneas y recipientes. El manómetro de escala fina figura como una opción aparte para pruebas a menor presión.",
+      "description": "Bomba manual para pruebas de presión en tuberías y recipientes. Su depósito es de acero con recubrimiento DURAMANT y el sistema de doble válvula permite ajustar la presión.",
       "specifications": [
         [
           "Presión máxima del equipo",
@@ -1634,8 +1634,8 @@
           "12 L"
         ],
         [
-          "Modelos",
-          "RP 50-S y RP 50-S INOX"
+          "Material del depósito",
+          "Acero con recubrimiento DURAMANT"
         ],
         [
           "Escala del manómetro estándar",
@@ -1647,7 +1647,49 @@
       ],
       "technicalSheet": "rothenberger-rp-50-s-rp-50-s-inox.pdf",
       "sku": "ROT-011",
-      "manufacturerReference": "60200 (RP 50-S) · 60203 (RP 50-S INOX)"
+      "manufacturerReference": "60200"
+    },
+    {
+      "id": "rothenberger-rp-50-s-inox",
+      "brand": "ROTHENBERGER",
+      "model": "RP 50-S INOX",
+      "name": "Bomba de prueba RP 50-S INOX",
+      "group": "Pruebas de presión",
+      "use": "Pruebas de presión con depósito de acero inoxidable.",
+      "sectors": [
+        "electromecanica",
+        "fontaneria",
+        "edificios",
+        "ferreterias"
+      ],
+      "photo": "/assets/products/rothenberger-rp-50-s-inox.webp",
+      "verify": "Confirmar los requisitos de la prueba.",
+      "aliases": " HVAC electromecánica",
+      "description": "Bomba manual para pruebas de presión en tuberías y recipientes. Su depósito es de acero inoxidable resistente a la corrosión y el sistema de doble válvula permite ajustar la presión.",
+      "specifications": [
+        [
+          "Presión máxima del equipo",
+          "60 bar"
+        ],
+        [
+          "Depósito documentado",
+          "12 L"
+        ],
+        [
+          "Material del depósito",
+          "Acero inoxidable"
+        ],
+        [
+          "Escala del manómetro estándar",
+          "Incrementos de 1 bar en el rango de 0 a 60 bar"
+        ]
+      ],
+      "referenceUrls": [
+        "https://www.corderaguas.com/product/rp-50-s-rp-50-s-inox/"
+      ],
+      "technicalSheet": "rothenberger-rp-50-s-rp-50-s-inox.pdf",
+      "sku": "ROT-020",
+      "manufacturerReference": "60203"
     },
     {
       "id": "rothenberger-rocut-xl-315",
@@ -1862,7 +1904,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-super-cut.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "tarraja tarrajas roscar rosca roscado",
       "description": "Tarraja manual de carraca con cabezales intercambiables y palanca desplazada para trabajar en espacios reducidos. Seleccione el juego y tipo de rosca según la referencia.",
@@ -1893,7 +1935,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-ropower-50r.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "tarraja tarrajas roscar rosca roscado",
       "description": "Roscadora estacionaria con cabezal automático, alimentación automática de aceite, cortatubos y escariador. Incluye patas y soporte plegable con ruedas.",
@@ -1928,7 +1970,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-supertronic-3se.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "tarraja tarrajas roscar rosca roscado",
       "description": "Roscadora estacionaria con alimentación automática de aceite, dos cabezales manuales, tres juegos de peines, cortatubos, escariador y patas.",
@@ -1963,7 +2005,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-supertronic-4se-auto.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "tarraja tarrajas roscar rosca roscado",
       "description": "Roscadora estacionaria con alimentación automática de aceite, dos cabezales automáticos, tres juegos de peines, cortatubos, escariador y patas.",
@@ -1998,7 +2040,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-ronol.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "",
       "description": "Fluido de corte para roscado manual o con máquina. RONOL es de base mineral; RONOL SYN es sintético. Confirme la aplicación y presentación antes de solicitarlo.",
@@ -2033,7 +2075,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-rolot.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "",
       "description": "Varillas para soldadura fuerte en distintas aleaciones y presentaciones. Seleccione la referencia según los metales y la aplicación.",
@@ -2080,7 +2122,7 @@
         "fontaneria",
         "ferreterias"
       ],
-      "photo": "",
+      "photo": "/assets/products/rothenberger-roloc-plus-hd.webp",
       "verify": "Confirmar referencia, aplicación y disponibilidad.",
       "aliases": "",
       "description": "Localizador para complementar la cámara ROCAM Mini HD (ROT-006). Permite localizar el cabezal y medir profundidad con frecuencias seleccionables.",
