@@ -33,4 +33,10 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 Las fotos se cargan desde el directorio público de imágenes de Corderaguas y requieren internet. Cada tarjeta muestra el modelo si no hay una foto disponible. Las cotizaciones quedan en el navegador. Podés copiar el texto y pegarlo en el formulario oficial. El campo `company.whatsapp` permite habilitar WhatsApp con el número comercial confirmado en formato internacional.
 
-Esta versión está configurada para ejecución local. Incluye las páginas por industria y por producto, y solicita que los buscadores no indexen el borrador.
+## Indexación y descubrimiento
+
+El build es indexable por defecto para el dominio canónico `https://catalogo.costarica.lambtech.us`. Las vistas previas y de desarrollo de Vercel mantienen `noindex, nofollow` y bloquean los rastreadores. En otros entornos de prueba, configurar `CATALOG_INDEXABLE=false` durante la compilación; `CATALOG_INDEXABLE=true` permite habilitar explícitamente la indexación. El servidor local conserva su cabecera `X-Robots-Tag: noindex, nofollow`, aun con un build indexable. El catálogo es un proyecto independiente; el subdominio de Lambtech es su dirección pública actual.
+
+El build genera URLs canónicas, metadatos, datos estructurados de producto y `sitemap.xml` con la portada, el catálogo, las industrias y los productos. Las páginas de compartir apuntan a la portada como canónica y no se incluyen en el sitemap. `robots.txt` permite el rastreo general y OAI-SearchBot en el build indexable; las fichas técnicas quedan fuera del rastreo y del sitemap. La regla general también permite otros rastreadores, incluido GPTBot: cambiarla requiere una decisión sobre uso para entrenamiento, independiente de la búsqueda.
+
+Después del despliegue aprobado, comprobar en el dominio público `robots.txt`, `sitemap.xml`, las cabeceras y varias páginas de producto; verificar la propiedad del subdominio en Google Search Console y enviar `https://catalogo.costarica.lambtech.us/sitemap.xml`. La configuración no garantiza inclusión ni posiciones. Antes de publicar, confirmar los derechos de uso del contenido y de las fichas técnicas; estas últimas siguen sirviéndose mediante la API y no forman parte del build.

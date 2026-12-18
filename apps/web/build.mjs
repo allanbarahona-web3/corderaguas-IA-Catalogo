@@ -6,6 +6,9 @@ const { company, sectors, products } = JSON.parse(
 );
 const dist = new URL('./dist/', import.meta.url);
 const voicePreview = process.env.CATALOG_VOICE_PREVIEW === 'true';
+// Production is indexable by default; Vercel previews and explicit opt-outs are not.
+const indexable = process.env.CATALOG_INDEXABLE === 'true' ||
+  (process.env.CATALOG_INDEXABLE !== 'false' && !['preview', 'development'].includes(process.env.VERCEL_ENV));
 const apiUrl = process.env.PUBLIC_API_URL || '';
 if (apiUrl) {
   let parsed;
@@ -145,9 +148,18 @@ function quoteButton(product, label = 'Añadir a cotización') {
     aria-label="Añadir a cotización: ${escape(product.name)}" aria-haspopup="dialog">${icon('quote', 17)} <span>${escape(label)}</span></button>`;
 }
 
-function base({ title, description, content, active, path, hasVideo = false, voiceProductId = '', shareTitle = title + ' · Corderaguas', image = socialImage }) {
+function base({ title, description, content, active, path, product, hasVideo = false, voiceProductId = '', shareTitle = title + ' · Corderaguas', image = socialImage }) {
   const shareUrl = new URL(path, catalogOrigin).href;
+  const canonicalUrl = new URL(path.startsWith('/compartir/') ? '/' : path, catalogOrigin).href;
   const shareImage = new URL(image.path, catalogOrigin).href;
+  const structuredData = product ? {
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: product.name, description: product.use, sku: product.sku,
+    brand: { '@type': 'Brand', name: product.brand },
+    ...(product.photo ? { image: new URL(product.photo, catalogOrigin).href } : {}),
+    ...(product.manufacturerReference ? { mpn: product.manufacturerReference } : {}),
+    url: canonicalUrl,
+  } : null;
   const frameOrigins = [...(voicePreview ? ["'self'", ...(apiUrl ? [apiUrl] : [])] : []), ...(hasVideo ? ['https://www.youtube-nocookie.com'] : [])];
   const policy = frameOrigins.length ? csp + '; frame-src ' + [...new Set(frameOrigins)].join(' ') : csp;
   const voiceProducts = voicePreview ? escape(JSON.stringify(Object.fromEntries(products.map(p => [p.id, { name: p.name, brand: p.brand, code: p.sku, group: p.group, path: productPath(p) }])))) : '';
@@ -156,10 +168,12 @@ function base({ title, description, content, active, path, hasVideo = false, voi
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+${!indexable ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta http-equiv="Content-Security-Policy" content="${escape(policy)}">
 <title>${escape(title)} · Corderaguas</title>
 <meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${escape(canonicalUrl)}">
+${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>` : ''}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CR">
 <meta property="og:site_name" content="Corderaguas">
@@ -440,7 +454,7 @@ function productVideoDialog(product) {
 function productPage(product) {
   const related = products.filter(p => p.id !== product.id && p.group === product.group).slice(0, 4);
   return base({
-    path: productPath(product), title: product.name, description: product.brand + '. ' + product.use, voiceProductId: product.id, hasVideo: Boolean(product.youtubeId && product.youtubeEmbed !== false),
+    path: productPath(product), title: product.name, description: product.brand + '. ' + product.use, product, voiceProductId: product.id, hasVideo: Boolean(product.youtubeId && product.youtubeEmbed !== false),
     content: `<div class="shell detail-wrap">
       ${pageNavigation([['/catalogo/', 'Catálogo']], product.name, true)}
       <section class="detail">
@@ -514,6 +528,17 @@ await Promise.all([
   page(fireProtection.path, sectorPage(byId.get('electromecanica'), fireProtection)),
   ...products.map(product => page(productPath(product), productPage(product))),
   writeFile(new URL('./robots.txt', dist), [
+    ...(indexable ? [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /fichas-tecnicas/',
+      '',
+      'User-agent: OAI-SearchBot',
+      'Allow: /',
+      'Disallow: /fichas-tecnicas/',
+      '',
+      'Sitemap: ' + new URL('/sitemap.xml', catalogOrigin).href,
+    ] : [
     'User-agent: facebookexternalhit',
     'User-agent: Facebot',
     'User-agent: WhatsApp',
@@ -525,7 +550,9 @@ await Promise.all([
     '',
     'User-agent: *',
     'Disallow: /',
+    ]),
     '',
   ].join('\n')),
+  writeFile(new URL('./sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/catalogo/', ...sectors.map(sectorPath), fireProtection.path, ...products.map(productPath)].map(path => `  <url><loc>${escape(new URL(path, catalogOrigin).href)}</loc></url>`).join('\n')}\n</urlset>\n`),
 ]);
 console.log(products.length + ' referencias y ' + sectors.length + ' sectores generados en dist/.');
