@@ -100,6 +100,7 @@ const closeButton = dialog.querySelector('[data-close-quote]');
 const email = dialog.querySelector('[data-quote-email]');
 const whatsapp = dialog.querySelector('[data-whatsapp]');
 const announcement = document.querySelector('[data-announcement]');
+const quoteConfirmation = dialog.querySelector('[data-quote-confirmation]');
 let persistentStorage = true;
 let items = new Map();
 
@@ -137,6 +138,7 @@ function quoteMessage() {
 function updateSummary() {
   const total = Array.from(items.values()).reduce((sum, item) => sum + item.quantity, 0);
   for (const count of document.querySelectorAll('[data-quote-count]')) count.textContent = total;
+  for (const button of document.querySelectorAll('[data-open-quote]')) button.setAttribute('aria-label', 'Mi cotización: ' + total + (total === 1 ? ' unidad' : ' unidades'));
   empty.hidden = items.size > 0;
   actions.hidden = items.size === 0;
   if (whatsapp && items.size) {
@@ -181,8 +183,9 @@ function makeRow(item) {
   });
 
   remove.type = 'button';
-  remove.className = 'icon-button';
-  remove.setAttribute('aria-label', 'Quitar ' + item.name);
+  remove.className = 'icon-button quote-remove';
+  remove.setAttribute('aria-label', 'Eliminar ' + item.name);
+  remove.title = 'Eliminar';
   remove.textContent = '×';
   remove.addEventListener('click', () => {
     items = freshItems();
@@ -221,6 +224,8 @@ function addQuoteItem(id, brand, name, amount) {
   items.set(id, { id, brand, name, quantity: Math.min(quantity + amount, 99999) });
   saveQuote();
   announcement.textContent = name + ' agregado. Cantidad: ' + items.get(id).quantity + '.';
+  quoteConfirmation.textContent = 'Agregado a tu cotización: ' + name + '. Cantidad: ' + items.get(id).quantity + '.';
+  quoteConfirmation.hidden = false;
 }
 document.addEventListener('click', event => {
   const voiceAdd = event.target.closest('[data-voice-add]');
@@ -242,6 +247,7 @@ document.addEventListener('click', event => {
     addQuoteItem(id, brand, name, 1);
   }
   if (add?.dataset.quoteNow !== undefined || event.target.closest('[data-open-quote]')) {
+    if (!add) quoteConfirmation.hidden = true;
     items = freshItems();
     renderQuote();
     if (!dialog.open) dialog.showModal();

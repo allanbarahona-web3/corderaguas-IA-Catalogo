@@ -231,6 +231,7 @@ ${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open h
       <button class="icon-button" type="button" data-close-quote aria-label="Cerrar cotización" autofocus>${icon('close')}</button>
     </div>
     <div class="quote-body">
+      <p class="quote-confirmation" data-quote-confirmation role="status" hidden></p>
       <p class="quote-empty" data-quote-empty>Agregá los equipos que te interesan desde el catálogo.</p>
       <div class="quote-items" data-quote-items></div>
     </div>
@@ -304,6 +305,7 @@ function productCard(product) {
       <h3><a class="product-card-link" href="${productPath(product)}">${escape(product.name)}</a></h3>
       <p class="product-code">Código <span>${escape(product.sku)}</span></p>
       <p class="product-description">${escape(product.use)}</p>
+      <span class="product-card-hint" aria-hidden="true">Ver producto <span>→</span></span>
       <div class="product-actions">
         ${quoteButton(product, 'Cotizar')}
         ${whatsAppLink(product)}
@@ -468,8 +470,8 @@ function productPage(product) {
             <p class="product-code">${product.manufacturerReference ? 'Ref. del fabricante' : 'Modelo del fabricante'}
               <span>${escape(product.manufacturerReference || product.manufacturerModel || product.model)}</span></p>
           </div>
-          <p class="detail-use">${escape(product.use)}</p>
-          ${product.verify ? `<div class="verification"><h2>Datos para cotizar</h2><p>${escape(product.verify)}</p></div>` : ''}
+          <div class="detail-use"><h2>Uso principal</h2><p>${escape(product.use)}</p></div>
+          ${product.verify ? `<div class="verification"><h2>Por confirmar al cotizar</h2><p>${escape(product.verify)}</p></div>` : ''}
           <div class="detail-actions">
             <div class="detail-contact-actions">
               ${quoteButton(product)}
@@ -498,6 +500,7 @@ function productPage(product) {
         </div>
         <div class="product-specifications">
           <h3>Características</h3>
+          <p class="specifications-note">Los datos pueden variar según la versión. Confirmalos al cotizar.</p>
           <dl>${product.specifications.map(([label, value]) =>
             `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
         </div>
