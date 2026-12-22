@@ -13,6 +13,10 @@ export class VoiceController {
     const origin = this.beta() ? this.config!.voiceApiOrigin : `http://${req.headers.host}`;
     return this.validHost(req) && (!requireOrigin || req.headers.origin === origin) && this.voice.acceptsToken(token, this.beta());
   }
+  @Get('availability')
+  availability(@Req() req: any, @Res() res: any): void {
+    res.set('Cache-Control', 'no-store').json({ enabled: this.validHost(req) && this.voice.enabled() });
+  }
   @Get()
   page(@Req() req: any, @Res() res: any): void {
     if (!this.validHost(req) || !this.voice.enabled()) { res.status(404).send('No disponible'); return; }

@@ -21,7 +21,7 @@ const socialImage = { path: '/assets/corderaguas-social.jpg', width: 1200, heigh
 const squareSocialImage = { path: '/assets/corderaguas-compartir.jpg', width: 800, height: 800 };
 const wideSharePath = '/compartir/horizontal/';
 const wideShareImage = { path: '/assets/corderaguas-compartir-horizontal.jpg', width: 800, height: 420 };
-const assets = await Promise.all(['site.css', 'site.js', 'favicon-corderaguas.png'].map(
+const assets = await Promise.all(['site.css', 'site.js', 'voice.css', 'voice.js', 'favicon-corderaguas.png'].map(
   filename => readFile(new URL('./src/assets/' + filename, import.meta.url)),
 ));
 const assetVersion = createHash('sha256').update(Buffer.concat(assets)).digest('hex').slice(0, 12);
@@ -161,7 +161,8 @@ function base({ title, description, content, active, path, product, hasVideo = f
     url: canonicalUrl,
   } : null;
   const frameOrigins = [...(voicePreview ? ["'self'", ...(apiUrl ? [apiUrl] : [])] : []), ...(hasVideo ? ['https://www.youtube-nocookie.com'] : [])];
-  const policy = frameOrigins.length ? csp + '; frame-src ' + [...new Set(frameOrigins)].join(' ') : csp;
+  const policy = (frameOrigins.length ? csp + '; frame-src ' + [...new Set(frameOrigins)].join(' ') : csp) +
+    (voicePreview ? "; connect-src 'self'" + (apiUrl ? ' ' + apiUrl : '') : '');
   const voiceProducts = voicePreview ? escape(JSON.stringify(Object.fromEntries(products.map(p => [p.id, { name: p.name, brand: p.brand, code: p.sku, group: p.group, path: productPath(p) }])))) : '';
   return `<!doctype html>
 <html lang="es-CR">
@@ -193,7 +194,7 @@ ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structur
 <link rel="icon" href="/assets/favicon-corderaguas.png?v=${assetVersion}" type="image/png" sizes="48x48">
 <link rel="stylesheet" href="/assets/site.css?v=${assetVersion}">
 <script type="module" src="/assets/site.js?v=${assetVersion}"></script>
-${voicePreview ? '<link rel="stylesheet" href="/assets/voice.css"><script type="module" src="/assets/voice.js"></script>' : ''}
+${voicePreview ? `<link rel="stylesheet" href="/assets/voice.css?v=${assetVersion}"><script type="module" src="/assets/voice.js?v=${assetVersion}"></script>` : ''}
 </head>
 <body${voicePreview ? ` data-voice-products="${voiceProducts}" data-voice-context="${escape(voiceProductId)}" data-voice-whatsapp="${escape(quoteWhatsApp || '')}" data-voice-api="${escape(apiUrl)}"` : ''}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -212,12 +213,12 @@ ${voicePreview ? '<link rel="stylesheet" href="/assets/voice.css"><script type="
   <p>Equipos y soluciones para proyectos en Costa Rica.</p>
 </div></footer>
 ${whatsAppLink()}
-${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open aria-label="Abrir asistente de voz" aria-haspopup="dialog" aria-controls="voice-panel">🎙 <span>Asistente</span></button>
+${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open hidden aria-label="Abrir asistente de voz" aria-haspopup="dialog" aria-controls="voice-panel">🎙 <span>Asistente</span></button>
 <dialog class="voice-dialog" id="voice-panel" aria-labelledby="voice-title" data-voice-dialog>
   <div class="voice-dialog-heading"><h2 id="voice-title">Asistente de Corderaguas</h2><button type="button" class="voice-toggle" data-voice-toggle aria-expanded="false" aria-controls="voice-options">Ver controles</button><button type="button" class="icon-button" data-voice-close aria-label="Terminar y cerrar asistente">${icon('close', 20)}</button></div>
   <p class="voice-permission" role="status" data-voice-error></p><button class="voice-retry" type="button" data-voice-retry hidden>Volver a intentar</button>
   <p class="voice-warning" role="status" data-voice-warning hidden>Quedan 20 segundos de conversación.</p>
-  <iframe title="Asistente de voz" data-voice-frame src="${apiUrl ? 'about:blank' : '/voice'}" allow="microphone"></iframe>
+  <iframe title="Asistente de voz" data-voice-frame src="about:blank" allow="microphone"></iframe>
   <button class="voice-bubble" type="button" data-voice-bubble aria-label="Abrir controles del asistente de voz" aria-controls="voice-options"></button>
   <div id="voice-options"><div class="voice-results" data-voice-results></div>
   ${quoteWhatsApp ? '<a class="button button-secondary voice-handoff" data-voice-handoff hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' : ''}
@@ -473,7 +474,7 @@ function productPage(product) {
             <div class="detail-contact-actions">
               ${quoteButton(product)}
               ${whatsAppLink(product)}
-              ${voicePreview ? '<button class="button button-secondary" type="button" data-voice-open aria-haspopup="dialog" aria-controls="voice-panel">Preguntar por este equipo</button>' : ''}
+              ${voicePreview ? '<button class="button button-secondary" type="button" data-voice-open hidden aria-haspopup="dialog" aria-controls="voice-panel">Preguntar por este equipo</button>' : ''}
             </div>
             ${product.technicalSheet || product.youtubeId ? `<div class="detail-resource-actions">
               ${product.technicalSheet ? `<a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}" target="_blank" rel="noopener noreferrer">${icon('document', 16)} Abrir PDF</a>

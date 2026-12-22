@@ -8,6 +8,8 @@ La web puede leer `PUBLIC_API_URL` durante el build desde el entorno o desde un 
 
 El frontend y la API intercambian mensajes entre orígenes permitidos por `ALLOWED_ORIGINS`. La beta HTTPS requiere además el origen autorizado y el código de acceso configurados en la API; definir esta variable por sí sola no habilita la voz. Se requiere completar y verificar los controles de producción antes de activar voz o desplegar.
 
+`CATALOG_VOICE_PREVIEW=true` incluye los controles de voz al compilar; con `false` o sin definirlos, no se incluyen. Al cargarse una página que los incluye, el navegador consulta la disponibilidad de la API: los botones solo se muestran cuando `VOICE_ENABLED=true` y la API tiene la configuración necesaria. Si la API no responde, permanecen ocultos. Cambiar la variable del frontend requiere recompilar y publicar una versión aprobada; la variable de la API requiere reiniciar su servicio.
+
 ## Abrir en Linux
 
 Descomprimí el ZIP, entrá a la carpeta `corderaguas-catalogo` y ejecutá:

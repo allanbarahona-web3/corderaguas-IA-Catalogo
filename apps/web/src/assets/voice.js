@@ -30,12 +30,20 @@ function setCompact(compact) {
 phoneSize.addEventListener('change', syncFrameSize);
 frame?.addEventListener('load', () => {
   if (remoteVoice) return;
+  if (frame.src !== new URL(voiceUrl, location.href).href) return;
   frameReady = true;
   frame.contentDocument?.body?.classList.toggle('compact', dialog.classList.contains('is-compact'));
   syncFrameSize();
   frame.contentDocument?.body?.addEventListener('click', () => { if (dialog.classList.contains('is-compact')) setCompact(false); });
 });
-if (configuredApi && frame) frame.src = voiceUrl;
+fetch(apiOrigin + '/voice/availability', { cache: 'no-store', credentials: 'omit' })
+  .then(response => response.ok ? response.json() : null)
+  .then(status => {
+    if (status?.enabled !== true) return;
+    if (frame) frame.src = voiceUrl;
+    document.querySelectorAll('[data-voice-open]').forEach(button => { button.hidden = false; });
+  })
+  .catch(() => {});
 toggle?.addEventListener('click', () => setCompact(!dialog.classList.contains('is-compact')));
 dialog?.querySelector('[data-voice-bubble]')?.addEventListener('click', () => setCompact(false));
 

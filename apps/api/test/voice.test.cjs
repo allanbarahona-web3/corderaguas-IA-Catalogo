@@ -4,6 +4,22 @@ const { VoiceService } = require('../dist/voice.service');
 const { VoiceController } = require('../dist/voice.controller');
 const { Script } = require('node:vm');
 
+test('voice availability reports runtime state without caching', () => {
+  let enabled = false;
+  const controller = new VoiceController({ enabled: () => enabled });
+  let headers = {}, result;
+  const response = { set(name, value) { headers[name] = value; return this; }, json(value) { result = value; } };
+  const req = { headers: { host: '127.0.0.1:3000' } };
+  controller.availability(req, response);
+  assert.deepEqual(result, { enabled: false });
+  assert.equal(headers['Cache-Control'], 'no-store');
+  enabled = true;
+  controller.availability(req, response);
+  assert.deepEqual(result, { enabled: true });
+  controller.availability({ headers: { host: 'untrusted.example' } }, response);
+  assert.deepEqual(result, { enabled: false });
+});
+
 test('voice page client script is valid JavaScript', () => {
   const controller = new VoiceController({ enabled: () => true, token: 'synthetic' });
   let html;
