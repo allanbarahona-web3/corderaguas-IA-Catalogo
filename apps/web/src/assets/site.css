@@ -141,6 +141,9 @@ h1, h2, h3 { line-height: 1.1; }
   .product-actions { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 180ms ease, transform 180ms ease; }
   .product-card:hover .product-actions, .product-card:focus-within .product-actions { opacity: 1; transform: translateY(0); pointer-events: auto; }
 }
+@media (hover: none), (pointer: coarse) {
+  .product-actions { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .product-actions { transition: none; }
 }

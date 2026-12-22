@@ -477,8 +477,8 @@ function productPage(product) {
               ${voicePreview ? '<button class="button button-secondary" type="button" data-voice-open hidden aria-haspopup="dialog" aria-controls="voice-panel">Preguntar por este equipo</button>' : ''}
             </div>
             ${product.technicalSheet || product.youtubeId ? `<div class="detail-resource-actions">
-              ${product.technicalSheet ? `<a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}" target="_blank" rel="noopener noreferrer">${icon('document', 16)} Abrir PDF</a>
-              <a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}?download=1" target="_blank" rel="noopener noreferrer">${icon('download', 16)} Descargar PDF</a>` : ''}
+              ${product.technicalSheet ? `<a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}" target="_blank" rel="noopener noreferrer">${icon('document', 16)} Ver ficha</a>
+              <a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}?download=1" target="_blank" rel="noopener noreferrer">${icon('download', 16)} Descargar ficha</a>` : ''}
               ${product.youtubeId ? productVideoAction(product) : ''}
             </div>` : ''}
           </div>
