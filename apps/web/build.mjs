@@ -444,7 +444,7 @@ function productVideoAction(product) {
 function productVideoDialog(product) {
   if (product.videoUrl) {
     const title = escape(product.videoTitle || product.name);
-    return `<dialog class="video-dialog" aria-labelledby="video-dialog-title" data-video-dialog>
+    return `<dialog class="video-dialog video-dialog-portrait" aria-labelledby="video-dialog-title" data-video-dialog>
       <div class="video-dialog-header"><h2 id="video-dialog-title">${title}</h2><button class="icon-button" type="button" data-close-video aria-label="Cerrar video" autofocus>${icon('close', 22)}</button></div>
       <video data-video-src="${escape(product.videoUrl)}" controls preload="none" playsinline></video>
     </dialog>`;
