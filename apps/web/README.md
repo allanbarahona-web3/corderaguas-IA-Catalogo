@@ -4,7 +4,7 @@ Versión local del catálogo comercial. Incluye 44 referencias de ocho marcas, s
 
 ## Configuración de la API
 
-La web puede leer `PUBLIC_API_URL` durante el build desde el entorno o desde un archivo local `.env`; consulte `.env.example`. El valor es público y debe ser un origen HTTPS sin ruta, por ejemplo `https://<api-domain>`. Déjelo vacío para la vista local del mismo origen. Nunca coloque credenciales en esta variable ni en la web.
+La web puede leer `PUBLIC_API_URL` durante el build desde el entorno o desde un archivo local `.env`; consulte `.env.example`. El valor es público y debe ser un origen HTTPS sin ruta, por ejemplo `https://<api-domain>`. Para el servidor local independiente use `http://127.0.0.1:3000` y permita `http://127.0.0.1:4173` en `ALLOWED_ORIGINS` de la API. Déjelo vacío solo si el catálogo y la API comparten origen. Nunca coloque credenciales en esta variable ni en la web.
 
 El frontend y la API intercambian mensajes entre orígenes permitidos por `ALLOWED_ORIGINS`. La beta HTTPS requiere además el origen autorizado y el código de acceso configurados en la API; definir esta variable por sí sola no habilita la voz. Se requiere completar y verificar los controles de producción antes de activar voz o desplegar.
 
@@ -33,7 +33,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 - `src/assets/` contiene los estilos y el comportamiento interactivo.
 - `pnpm run build` reconstruye las páginas. Cada producto se define una vez y aparece en los sectores que lista su ficha.
 
-Las fotos se cargan desde el directorio público de imágenes de Corderaguas y requieren internet. Cada tarjeta muestra el modelo si no hay una foto disponible. Las cotizaciones quedan en el navegador. Podés copiar el texto y pegarlo en el formulario oficial. El campo `company.whatsapp` permite habilitar WhatsApp con el número comercial confirmado en formato internacional.
+Las fotos se cargan desde el directorio público de imágenes de Corderaguas y requieren internet. Cada tarjeta muestra el modelo si no hay una foto disponible. La selección de productos queda en el navegador hasta que se envía la solicitud; la API entrega la solicitud por correo y no guarda los datos del cliente. El campo `company.whatsapp` permite habilitar WhatsApp con el número comercial confirmado en formato internacional.
 
 ## Indexación y descubrimiento
 

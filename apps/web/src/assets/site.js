@@ -97,7 +97,6 @@ const list = dialog.querySelector('[data-quote-items]');
 const empty = dialog.querySelector('[data-quote-empty]');
 const actions = dialog.querySelector('[data-quote-actions]');
 const closeButton = dialog.querySelector('[data-close-quote]');
-const email = dialog.querySelector('[data-quote-email]');
 const whatsapp = dialog.querySelector('[data-whatsapp]');
 const quoteDetails = dialog.querySelector('[data-quote-details]');
 const detailsActions = dialog.querySelector('[data-quote-details-actions]');
@@ -125,47 +124,13 @@ function readQuote() {
   }
 }
 
-function quoteMessage() {
-  return [
-    'Hola, quisiera solicitar una cotización para los siguientes equipos de Corderaguas:',
-    '',
-    ...Array.from(items.values(), item => {
-      const code = codes.get(item.id);
-      const product = details.get(item.id);
-      const reference = product?.manufacturerReference;
-      return '• ' + (code ? '[' + code + '] ' : '') + item.brand + ' ' + (product?.name || item.name) + (reference ? ' — Ref. fabricante: ' + reference : '') + ' — Cantidad: ' + item.quantity;
-    }),
-    '',
-    'Gracias.',
-  ].join('\n');
-}
-
 function updateSummary() {
   const total = Array.from(items.values()).reduce((sum, item) => sum + item.quantity, 0);
   for (const count of document.querySelectorAll('[data-quote-count]')) count.textContent = total;
   for (const button of document.querySelectorAll('[data-open-quote]')) button.setAttribute('aria-label', 'Mi cotización: ' + total + (total === 1 ? ' unidad' : ' unidades'));
   empty.hidden = items.size > 0;
   actions.hidden = items.size === 0 || quoteStep !== 1;
-  if (email && items.size) {
-    const subject = encodeURIComponent('Solicitud de cotización | Corderaguas');
-    const body = encodeURIComponent(quoteMessage().replace(/\n/g, '\r\n'));
-    email.href = 'mailto:' + email.dataset.quoteEmail + '?subject=' + subject + '&body=' + body;
-  }
-}
 
-function formatWhatsAppQuote(customer, selectedItems) {
-  return [
-    'Hola, quisiera solicitar una cotización:',
-    '',
-    'Cotizar a nombre de: ' + (customer.company || customer.fullName),
-    ...(customer.company ? ['Contacto: ' + customer.fullName] : []),
-    'Correo para recibir la cotización: ' + customer.email,
-    '',
-    'Equipos:',
-    ...selectedItems.map(item => '• [' + (codes.get(item.id) || item.id) + '] ' + (details.get(item.id)?.name || item.name) + ' — Cantidad: ' + item.quantity),
-    '',
-    'Gracias.',
-  ].join('\n');
 }
 
 function showQuoteStep(step) {
@@ -176,6 +141,7 @@ function showQuoteStep(step) {
   actions.hidden = step !== 1 || items.size === 0;
   if (!quoteDetails) return;
   quoteDetails.hidden = step !== 2;
+  dialog.querySelector('[data-quote-success]').hidden = step !== 3;
   detailsActions.hidden = step !== 2;
   if (step === 2) {
     quoteSummary.replaceChildren(...Array.from(items.values(), item => {
@@ -184,7 +150,7 @@ function showQuoteStep(step) {
       return entry;
     }));
     quoteDetails.querySelector('h3').focus();
-  } else {
+  } else if (step === 1) {
     whatsapp?.focus();
   }
 }
@@ -209,18 +175,39 @@ if (whatsapp && quoteForm) {
   for (const field of quoteForm.querySelectorAll('input')) field.addEventListener('input', () => {
     if (field.getAttribute('aria-invalid') === 'true') validateQuoteField(field);
   });
-  quoteForm.addEventListener('submit', event => {
+  quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const fields = [...quoteForm.querySelectorAll('input')];
+    const fields = [...quoteForm.querySelectorAll('input:not([name=website])')];
     const valid = fields.map(validateQuoteField);
     if (valid.includes(false)) { fields[valid.indexOf(false)].focus(); return; }
     items = freshItems();
     if (!items.size) { renderQuote(); showQuoteStep(1); return; }
     const customer = Object.fromEntries(new FormData(quoteForm).entries());
     for (const key of Object.keys(customer)) customer[key] = customer[key].trim();
-    const url = new URL('https://wa.me/' + whatsapp.dataset.phone);
-    url.searchParams.set('text', formatWhatsAppQuote(customer, [...items.values()]));
-    window.open(url.href, '_blank', 'noopener,noreferrer');
+    const error = dialog.querySelector('[data-quote-send-error]');
+    const buttons = [...detailsActions.querySelectorAll('[type=submit]')];
+    const channel = event.submitter?.value === 'whatsapp' ? 'whatsapp' : 'email';
+    const phone = event.submitter?.dataset.phone;
+    const whatsAppWindow = channel === 'whatsapp' ? window.open('', '_blank') : null;
+    if (whatsAppWindow) whatsAppWindow.opener = null;
+    const message = ['Hola, quisiera solicitar una cotización:', 'Nombre: ' + customer.fullName, ...(customer.company ? ['Empresa: ' + customer.company] : []), 'Correo: ' + customer.email, ...[...items.values()].map(item => '• [' + (codes.get(item.id) || item.id) + '] ' + (details.get(item.id)?.name || item.name) + ' — Cantidad: ' + item.quantity)].join('\n');
+    error.hidden = true; const errorWhatsApp = dialog.querySelector('[data-quote-error-whatsapp]'); const errorEmail = dialog.querySelector('[data-quote-error-email]'); if (errorWhatsApp) errorWhatsApp.hidden = true; if (errorEmail) errorEmail.hidden = true; buttons.forEach(button => { button.disabled = true; });
+    try {
+      const response = await fetch((dialog.dataset.apiUrl || '') + '/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...customer, channel, items: [...items.values()].map(({ id, quantity }) => ({ id, quantity })) }) });
+      if (!response.ok) throw new Error('send');
+      if (channel === 'whatsapp' && phone) {
+        const url = new URL('https://wa.me/' + phone); url.searchParams.set('text', message);
+        const link = dialog.querySelector('[data-quote-success] a'); if (link) link.href = url.href;
+        if (whatsAppWindow) whatsAppWindow.location.href = url.href;
+      }
+      items.clear(); saveQuote(); quoteForm.reset(); renderQuote(); showQuoteStep(3);
+    } catch {
+      if (whatsAppWindow) whatsAppWindow.close();
+      error.textContent = 'No se pudo enviar la solicitud. Intentá de nuevo o usá una de estas opciones:'; error.hidden = false;
+      if (errorWhatsApp) { const fallback = new URL(errorWhatsApp.href); fallback.searchParams.set('text', message); errorWhatsApp.href = fallback.href; errorWhatsApp.hidden = false; }
+      if (errorEmail && errorEmail.dataset.email) { errorEmail.href = 'mailto:' + encodeURIComponent(errorEmail.dataset.email) + '?subject=' + encodeURIComponent('Solicitud de cotización | Catálogo digital Corderaguas') + '&body=' + encodeURIComponent(message); errorEmail.hidden = false; }
+    } finally { buttons.forEach(button => { button.disabled = false; }); }
+
   });
 }
 

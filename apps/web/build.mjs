@@ -163,7 +163,7 @@ function base({ title, description, content, active, path, product, hasVideo = f
   } : null;
   const frameOrigins = [...(voicePreview ? ["'self'", ...(apiUrl ? [apiUrl] : [])] : []), ...(hasVideo ? ['https://www.youtube-nocookie.com'] : [])];
   const policy = (frameOrigins.length ? csp + '; frame-src ' + [...new Set(frameOrigins)].join(' ') : csp) +
-    (voicePreview ? "; connect-src 'self'" + (apiUrl ? ' ' + apiUrl : '') : '') +
+    ("; connect-src 'self'" + (apiUrl ? ' ' + apiUrl : '')) +
     (product?.videoUrl ? "; media-src 'self' " + new URL(product.videoUrl).origin : '');
   const voiceProducts = voicePreview ? escape(JSON.stringify(Object.fromEntries(products.map(p => [p.id, { name: p.name, brand: p.brand, code: p.sku, group: p.group, path: productPath(p) }])))) : '';
   return `<!doctype html>
@@ -230,7 +230,7 @@ ${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open h
   ${quoteWhatsApp ? '<a class="button button-secondary voice-handoff" data-voice-handoff hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' : ''}
   <div class="voice-proposal" data-voice-proposal hidden><p data-voice-proposal-text></p><button class="button button-primary" type="button" data-voice-confirm disabled>Agregar a mi cotización</button></div></div>
 </dialog>` : ''}
-<dialog class="quote-dialog" id="cotizacion" aria-labelledby="quote-title" data-quote-dialog data-product-codes="${quoteCodes}" data-product-details="${quoteDetails}">
+<dialog class="quote-dialog" id="cotizacion" aria-labelledby="quote-title" data-quote-dialog data-product-codes="${quoteCodes}" data-product-details="${quoteDetails}" data-api-url="${escape(apiUrl)}">
   <div class="quote-panel">
     <div class="quote-heading">
       <h2 id="quote-title">Mi cotización</h2>
@@ -240,26 +240,29 @@ ${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open h
       <p class="quote-confirmation" data-quote-confirmation role="status" hidden></p>
       <p class="quote-empty" data-quote-empty>Agregá los equipos que te interesan desde el catálogo.</p>
       <div class="quote-items" data-quote-items></div>
-      ${quoteWhatsApp ? `<section data-quote-details hidden aria-labelledby="quote-details-heading">
+      <section data-quote-details hidden aria-labelledby="quote-details-heading">
         <h3 id="quote-details-heading" class="quote-details-heading" tabindex="-1">Datos para tu cotización</h3>
-        <p class="quote-details-help">Usamos estos datos para preparar tu cotización. Podés revisar el mensaje antes de enviarlo por WhatsApp.</p>
+        <p class="quote-details-help">Usamos estos datos para preparar tu cotización.</p>
         <div class="quote-summary"><h4>Productos seleccionados</h4><ul data-quote-summary></ul></div>
         <form id="quote-details-form" data-quote-form novalidate>
-          <div class="quote-field"><label for="quote-name">Nombre completo</label><input id="quote-name" name="fullName" autocomplete="name" required aria-describedby="quote-name-error"><p class="quote-error" id="quote-name-error" hidden></p></div>
-          <div class="quote-field"><label for="quote-contact-email">Correo para recibir la cotización</label><input id="quote-contact-email" name="email" type="email" autocomplete="email" required aria-describedby="quote-contact-email-error"><p class="quote-error" id="quote-contact-email-error" hidden></p></div>
-          <div class="quote-field"><label for="quote-company">Nombre de la empresa (opcional)</label><p class="quote-hint" id="quote-company-hint">Completalo si querés la cotización a nombre de una empresa</p><input id="quote-company" name="company" autocomplete="organization" aria-describedby="quote-company-hint quote-company-error"><p class="quote-error" id="quote-company-error" hidden></p></div>
+          <div class="quote-field"><label for="quote-name">Nombre completo</label><input id="quote-name" name="fullName" maxlength="150" autocomplete="name" required aria-describedby="quote-name-error"><p class="quote-error" id="quote-name-error" hidden></p></div>
+          <div class="quote-field"><label for="quote-contact-email">Correo para recibir la cotización</label><input id="quote-contact-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="quote-contact-email-error"><p class="quote-error" id="quote-contact-email-error" hidden></p></div>
+          <div class="quote-field"><label for="quote-company">Nombre de la empresa (opcional)</label><p class="quote-hint" id="quote-company-hint">Completalo si querés la cotización a nombre de una empresa</p><input id="quote-company" name="company" maxlength="150" autocomplete="organization" aria-describedby="quote-company-hint quote-company-error"><p class="quote-error" id="quote-company-error" hidden></p></div>
+          <div class="quote-trap" aria-hidden="true"><label for="quote-website">Sitio web</label><input id="quote-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="quote-error" data-quote-send-error role="alert" hidden></p>${quoteWhatsApp ? `<a data-quote-error-whatsapp hidden href="https://wa.me/${quoteWhatsApp}" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>` : ''} <a data-quote-error-email data-email="${escape(company.quoteEmail)}" hidden>Enviar desde mi correo</a>
         </form>
-      </section>` : ''}
+      </section>
+      <section data-quote-success hidden role="status"><p>Nos pondremos en contacto con usted pronto.</p>${quoteWhatsApp ? `<p>¿Quiere conversar con nosotros?</p><a class="button button-secondary" href="https://wa.me/${quoteWhatsApp}" target="_blank" rel="noopener noreferrer">Conversar por WhatsApp</a>` : ''}</section>
     </div>
     <div class="quote-actions" data-quote-actions hidden>
-      ${quoteWhatsApp ? `<button type="button" class="button button-primary" data-whatsapp data-phone="${escape(quoteWhatsApp)}">${icon('chat', 18)} Solicitar cotización por WhatsApp</button>` : ''}
-      <a class="button ${quoteWhatsApp ? 'button-secondary' : 'button-primary'}" data-quote-email="${escape(company.quoteEmail)}">Solicitar por correo</a>
+      <button type="button" class="button button-primary" data-whatsapp>Solicitar cotización</button>
       <button type="button" class="button button-secondary" data-close-quote>Seguir explorando</button>
     </div>
-    ${quoteWhatsApp ? `<div class="quote-actions quote-details-actions" data-quote-details-actions hidden>
-      <button type="submit" form="quote-details-form" class="button button-primary">${icon('chat', 18)} Continuar a WhatsApp</button>
+    <div class="quote-actions quote-details-actions" data-quote-details-actions hidden>
+      <button type="submit" form="quote-details-form" class="button button-primary" name="channel" value="email">Enviar solicitud por correo</button>
+      ${quoteWhatsApp ? `<button type="submit" form="quote-details-form" class="button button-secondary" name="channel" value="whatsapp" data-phone="${escape(quoteWhatsApp)}">Enviar y continuar por WhatsApp</button>` : ''}
       <button type="button" class="button button-secondary" data-quote-back>Volver a mi cotización</button>
-    </div>` : ''}
+    </div>
   </div>
 </dialog>
 <dialog class="app-install-dialog" aria-labelledby="app-install-title" data-install-dialog>

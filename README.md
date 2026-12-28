@@ -1,6 +1,6 @@
 # Corderaguas local monorepo
 
-This local repository contains the catalog in `apps/web` and the NestJS voice API in `apps/api`. It preserves the source histories of both projects. The catalog's existing public Site and quote workflow are not deployed from these commands. The Realtime feature is disabled unless explicitly enabled.
+This local repository contains the catalog in `apps/web` and the NestJS voice API in `apps/api`. It preserves the source histories of both projects. Local development commands do not deploy changes. The Realtime feature is disabled unless explicitly enabled.
 
 ## Requirements and builds
 
@@ -119,3 +119,7 @@ Keep the object and bucket private; verify the object's access policy using your
 ## History and release boundary
 
 The catalog and API histories are both ancestors of the monorepo merge; the source checkpoint commits are preserved. The Site-specific `.openai/hosting.json` and generated catalog build output are omitted from the current tree to avoid accidental publication. The old commits can still contain PDFs, generated output, and Site metadata. Review all imported history, document rights, and provider secrets before creating or pushing to a private remote. Do not push, deploy, or change DNS without the appropriate authorization.
+
+## Quote notifications
+
+The catalog posts quote requests to the NestJS `/quotes` endpoint. Set `PUBLIC_API_URL` at web build time and include the catalog origin in the API's `ALLOWED_ORIGINS`. Configure `RESEND_API_KEY`, `QUOTE_EMAIL_FROM`, `QUOTE_EMAIL_TO` and optional `QUOTE_EMAIL_CC` in the API runtime secret store; the sender domain must be verified with Resend. The API reads product details and image URLs from the local catalog, and does not store customer submissions. It sends a separate confirmation to the customer after the internal notification is accepted; a confirmation failure does not cancel the accepted request. Direct WhatsApp conversations outside the form do not send confirmations. If the API is unavailable or not configured, the form offers prepared WhatsApp and email links as a temporary compatibility path; these manual messages do not trigger automatic notifications. Remove this fallback only when the deployed flow no longer depends on it. The in-memory rate limits (five requests per client and 100 overall per ten minutes) reset on restart and apply per process. Behind a reverse proxy, the default client address can be the proxy address; verify trusted client IP handling and enforce shared limits at the ingress before production.
