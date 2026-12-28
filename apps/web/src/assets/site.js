@@ -269,7 +269,11 @@ if (typeof videoDialog?.showModal === 'function') {
     videoDialog.showModal();
     frame.src = frame.dataset.videoSrc;
   });
-  const stopVideo = () => frame.removeAttribute('src');
+  const stopVideo = () => {
+    if (frame instanceof HTMLVideoElement) frame.pause();
+    frame.removeAttribute('src');
+    if (frame instanceof HTMLVideoElement) frame.load();
+  };
   videoDialog.querySelector('[data-close-video]').addEventListener('click', () => {
     stopVideo();
     videoDialog.close();

@@ -1441,6 +1441,7 @@
         "https://www.corderaguas.com/product/rocam-mini-hd/"
       ],
       "technicalSheet": "rothenberger-rocam-mini-hd.pdf",
+      "videoUrl": "https://corderaguas-catalogo-api-voice.sfo3.digitaloceanspaces.com/Viideos/rot-006-rocam-mini-hd.mp4",
       "sku": "ROT-006",
       "manufacturerReference": "1000004127 (AMPShare, kit UE) · 1000003922 (CAS, kit UE)"
     },
@@ -1483,6 +1484,7 @@
         "https://www.corderaguas.com/product/rodrum-s/"
       ],
       "technicalSheet": "rothenberger-rodrum-s.pdf",
+      "videoUrl": "https://corderaguas-catalogo-api-voice.sfo3.digitaloceanspaces.com/Viideos/rot-007-rodrum-s.mp4",
       "sku": "ROT-007",
       "manufacturerReference": "1000001256 (S 10) · 1000001257 (S 13 con herramientas)"
     },
@@ -2153,6 +2155,8 @@
       ],
       "referenceUrls": [],
       "technicalSheet": "rothenberger-roloc-plus-hd.pdf",
+      "videoUrl": "https://corderaguas-catalogo-api-voice.sfo3.digitaloceanspaces.com/Viideos/rot-006-rocam-mini-hd.mp4",
+      "videoTitle": "Demostración de ROCAM Mini HD",
       "sku": "ROT-019",
       "manufacturerReference": "1000004132 · 1000003962 · 1000004133 · 1000003963 · 1000004137 · 1000003964"
     }

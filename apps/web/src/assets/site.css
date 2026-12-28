@@ -275,7 +275,7 @@ body:has(.app-install-dialog[open]) { overflow: hidden; }
 .video-dialog::backdrop { background: #19254bc9; }
 .video-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
 .video-dialog-header h2 { font-size: clamp(1rem, 3vw, 1.35rem); }
-.video-dialog iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+.video-dialog iframe, .video-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
 .video-dialog-footer { display: flex; justify-content: flex-end; padding-inline: 14px; }
 .video-dialog-footer .section-link { min-height: 44px; }
 .related { padding: 8px 0 55px; }

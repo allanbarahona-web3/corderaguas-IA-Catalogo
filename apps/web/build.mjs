@@ -33,6 +33,7 @@ for (const product of products) {
   if (!/^[A-Z]{3}-[0-9]{3}$/.test(product.sku) || assignedCodes.has(product.sku)) {
     throw new Error('Código de producto inválido o repetido: ' + product.id);
   }
+  if (product.videoUrl && !/^https:\/\/corderaguas-catalogo-api-voice\.sfo3\.digitaloceanspaces\.com\/Viideos\/[a-z0-9-]+\.mp4$/.test(product.videoUrl)) throw new Error('URL de video inválida: ' + product.id);
   if (product.youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(product.youtubeId)) {
     throw new Error('ID de video inválido: ' + product.id);
   }
@@ -162,7 +163,8 @@ function base({ title, description, content, active, path, product, hasVideo = f
   } : null;
   const frameOrigins = [...(voicePreview ? ["'self'", ...(apiUrl ? [apiUrl] : [])] : []), ...(hasVideo ? ['https://www.youtube-nocookie.com'] : [])];
   const policy = (frameOrigins.length ? csp + '; frame-src ' + [...new Set(frameOrigins)].join(' ') : csp) +
-    (voicePreview ? "; connect-src 'self'" + (apiUrl ? ' ' + apiUrl : '') : '');
+    (voicePreview ? "; connect-src 'self'" + (apiUrl ? ' ' + apiUrl : '') : '') +
+    (product?.videoUrl ? "; media-src 'self' " + new URL(product.videoUrl).origin : '');
   const voiceProducts = voicePreview ? escape(JSON.stringify(Object.fromEntries(products.map(p => [p.id, { name: p.name, brand: p.brand, code: p.sku, group: p.group, path: productPath(p) }])))) : '';
   return `<!doctype html>
 <html lang="es-CR">
@@ -433,12 +435,20 @@ function sectorPage(sector, application) {
 }
 
 function productVideoAction(product) {
+  if (product.videoUrl) return `<a id="product-video-title" class="button button-secondary" href="${escape(product.videoUrl)}" data-open-video aria-haspopup="dialog">${icon('play', 16)} ${product.sku === 'ROT-019' ? 'Ver demostración de ROCAM Mini HD' : 'Ver video'}</a>`;
   const id = escape(product.youtubeId);
   const dialogAttributes = product.youtubeEmbed !== false ? ' data-open-video aria-haspopup="dialog"' : '';
   return `<a id="product-video-title" class="button button-secondary" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer"${dialogAttributes}>${icon('play', 16)} Ver video</a>`;
 }
 
 function productVideoDialog(product) {
+  if (product.videoUrl) {
+    const title = escape(product.videoTitle || product.name);
+    return `<dialog class="video-dialog" aria-labelledby="video-dialog-title" data-video-dialog>
+      <div class="video-dialog-header"><h2 id="video-dialog-title">${title}</h2><button class="icon-button" type="button" data-close-video aria-label="Cerrar video" autofocus>${icon('close', 22)}</button></div>
+      <video data-video-src="${escape(product.videoUrl)}" controls preload="none" playsinline></video>
+    </dialog>`;
+  }
   if (!product.youtubeId || product.youtubeEmbed === false) return '';
   const id = escape(product.youtubeId);
   const title = escape(product.videoTitle || product.name);
@@ -478,10 +488,10 @@ function productPage(product) {
               ${whatsAppLink(product)}
               ${voicePreview ? '<button class="button button-secondary" type="button" data-voice-open hidden aria-haspopup="dialog" aria-controls="voice-panel">Preguntar por este equipo</button>' : ''}
             </div>
-            ${product.technicalSheet || product.youtubeId ? `<div class="detail-resource-actions">
+            ${product.technicalSheet || product.youtubeId || product.videoUrl ? `<div class="detail-resource-actions">
               ${product.technicalSheet ? `<a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}" target="_blank" rel="noopener noreferrer">${icon('document', 16)} Ver ficha</a>
               <a class="button button-secondary" href="/fichas-tecnicas/${escape(product.technicalSheet)}?download=1" target="_blank" rel="noopener noreferrer">${icon('download', 16)} Descargar ficha</a>` : ''}
-              ${product.youtubeId ? productVideoAction(product) : ''}
+              ${product.youtubeId || product.videoUrl ? productVideoAction(product) : ''}
             </div>` : ''}
           </div>
           ${product.sectors.length ? `<div class="detail-sectors"><h2>Industrias</h2><div class="sector-pills">${product.sectors.map(id => {
