@@ -170,7 +170,7 @@ h1, h2, h3 { line-height: 1.1; }
 .advice p { margin-top: 10px; color: #e6ebf7; max-width: 58ch; }
 .advice .button { flex: none; }
 .advice .button:focus-visible { outline-color: var(--white); }
-.site-footer { border-top: 1px solid var(--line); background: #f0f2f7; }
+.site-footer { border-top: 4px solid var(--brand-orange); background: var(--brand-navy); color: var(--white); }
 body:has(.chat-launcher) .site-footer { padding-bottom: 54px; }
 .chat-launcher {
   position: fixed; z-index: 4; bottom: max(18px, env(safe-area-inset-bottom)); right: max(18px, env(safe-area-inset-right));
@@ -190,8 +190,15 @@ body:has(.chat-launcher) .site-footer { padding-bottom: 54px; }
     65%, 100% { opacity: 0; transform: scale(1.24); }
   }
 }
-.footer-inner { padding-block: 30px; }
-.footer-inner p { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; padding-block: 32px; }
+.footer-logo { display: inline-flex; padding: 5px 12px; border-radius: 9px; background: var(--white); }
+.footer-inner p { color: #e4e9f5; font-size: .88rem; margin-top: 10px; }
+.footer-contact { display: grid; gap: 6px; }
+.footer-contact-label { color: #e4e9f5; font-size: .84rem; font-weight: 700; }
+.footer-whatsapp { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--white); font-size: 1.08rem; font-weight: 750; }
+.footer-whatsapp:hover { color: #ffc38f; }
+.footer-whatsapp:focus-visible { outline-color: var(--brand-orange); }
+.costa-rica-flag { display: inline-block; width: 30px; height: 18px; flex: none; border: 1px solid #ffffff80; border-radius: 2px; background: linear-gradient(to bottom, #173a85 0 16.67%, #fff 16.67% 33.33%, #ce2b37 33.33% 66.67%, #fff 66.67% 83.33%, #173a85 83.33%); }
 .page-intro { background: linear-gradient(110deg, #eef1f9, #f8f9fc); border-bottom: 1px solid var(--line); padding-bottom: 29px; }
 .page-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 20px; padding-block: 17px; }
 .back-home { padding-inline: 13px; }
@@ -314,7 +321,19 @@ body:has(.quote-dialog[open]) { overflow: hidden; }
   padding: 12px 20px max(16px, env(safe-area-inset-bottom)); max-height: 60%; overflow-y: auto; overscroll-behavior: contain;
 }
 .quote-actions > .button { flex: 1 1 118px; }
-.quote-actions > [data-whatsapp] { flex-basis: 100%; }
+.quote-actions > [data-whatsapp], .quote-details-actions > .button { flex-basis: 100%; }
+.quote-details-heading { margin-top: 20px; font-size: 1.3rem; letter-spacing: -.025em; }
+.quote-details-help { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.quote-summary { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: var(--surface); }
+.quote-summary h4 { font-size: .9rem; }
+.quote-summary ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .85rem; }
+.quote-summary li { margin-top: 4px; overflow-wrap: anywhere; }
+.quote-field { margin-top: 16px; }
+.quote-field label { display: block; font-size: .9rem; font-weight: 700; }
+.quote-hint { margin-top: 3px; color: var(--muted); font-size: .8rem; }
+.quote-field input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 9px 10px; border: 1px solid #adb9d3; border-radius: 7px; font: inherit; }
+.quote-field input[aria-invalid="true"] { border-color: #a32121; }
+.quote-error { margin-top: 4px; color: #a32121; font-size: .82rem; }
 @media (max-width: 1000px) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -211,8 +211,12 @@ ${voicePreview ? `<link rel="stylesheet" href="/assets/voice.css?v=${assetVersio
 </div></header>
 <main id="contenido">${content}</main>
 <footer class="site-footer"><div class="shell footer-inner">
-  ${logo()}
-  <p>Equipos y soluciones para proyectos en Costa Rica.</p>
+  <div class="footer-brand"><div class="footer-logo">${logo()}</div>
+    <p>Equipos y soluciones para proyectos en Costa Rica.</p>
+  </div>
+  ${quoteWhatsApp ? `<div class="footer-contact"><span class="footer-contact-label">Contactanos por WhatsApp</span>
+    <a class="footer-whatsapp" href="https://wa.me/${quoteWhatsApp}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Costa Rica ${escape(company.whatsapp)}"><span class="costa-rica-flag" role="img" aria-label="Bandera de Costa Rica"></span><span>${escape(company.whatsapp)}</span>${icon('chat', 19)}</a>
+  </div>` : ''}
 </div></footer>
 ${whatsAppLink()}
 ${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open hidden aria-label="Abrir asistente de voz" aria-haspopup="dialog" aria-controls="voice-panel">🎙 <span>Asistente</span></button>
@@ -236,12 +240,26 @@ ${voicePreview ? `<button class="voice-launcher" type="button" data-voice-open h
       <p class="quote-confirmation" data-quote-confirmation role="status" hidden></p>
       <p class="quote-empty" data-quote-empty>Agregá los equipos que te interesan desde el catálogo.</p>
       <div class="quote-items" data-quote-items></div>
+      ${quoteWhatsApp ? `<section data-quote-details hidden aria-labelledby="quote-details-heading">
+        <h3 id="quote-details-heading" class="quote-details-heading" tabindex="-1">Datos para tu cotización</h3>
+        <p class="quote-details-help">Usamos estos datos para preparar tu cotización. Podés revisar el mensaje antes de enviarlo por WhatsApp.</p>
+        <div class="quote-summary"><h4>Productos seleccionados</h4><ul data-quote-summary></ul></div>
+        <form id="quote-details-form" data-quote-form novalidate>
+          <div class="quote-field"><label for="quote-name">Nombre completo</label><input id="quote-name" name="fullName" autocomplete="name" required aria-describedby="quote-name-error"><p class="quote-error" id="quote-name-error" hidden></p></div>
+          <div class="quote-field"><label for="quote-contact-email">Correo para recibir la cotización</label><input id="quote-contact-email" name="email" type="email" autocomplete="email" required aria-describedby="quote-contact-email-error"><p class="quote-error" id="quote-contact-email-error" hidden></p></div>
+          <div class="quote-field"><label for="quote-company">Nombre de la empresa (opcional)</label><p class="quote-hint" id="quote-company-hint">Completalo si querés la cotización a nombre de una empresa</p><input id="quote-company" name="company" autocomplete="organization" aria-describedby="quote-company-hint quote-company-error"><p class="quote-error" id="quote-company-error" hidden></p></div>
+        </form>
+      </section>` : ''}
     </div>
     <div class="quote-actions" data-quote-actions hidden>
-      ${quoteWhatsApp ? `<a class="button button-primary" data-whatsapp data-phone="${escape(quoteWhatsApp)}" target="_blank" rel="noopener noreferrer">${icon('chat', 18)} Solicitar cotización por WhatsApp</a>` : ''}
+      ${quoteWhatsApp ? `<button type="button" class="button button-primary" data-whatsapp data-phone="${escape(quoteWhatsApp)}">${icon('chat', 18)} Solicitar cotización por WhatsApp</button>` : ''}
       <a class="button ${quoteWhatsApp ? 'button-secondary' : 'button-primary'}" data-quote-email="${escape(company.quoteEmail)}">Solicitar por correo</a>
       <button type="button" class="button button-secondary" data-close-quote>Seguir explorando</button>
     </div>
+    ${quoteWhatsApp ? `<div class="quote-actions quote-details-actions" data-quote-details-actions hidden>
+      <button type="submit" form="quote-details-form" class="button button-primary">${icon('chat', 18)} Continuar a WhatsApp</button>
+      <button type="button" class="button button-secondary" data-quote-back>Volver a mi cotización</button>
+    </div>` : ''}
   </div>
 </dialog>
 <dialog class="app-install-dialog" aria-labelledby="app-install-title" data-install-dialog>

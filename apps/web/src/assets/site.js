@@ -99,6 +99,11 @@ const actions = dialog.querySelector('[data-quote-actions]');
 const closeButton = dialog.querySelector('[data-close-quote]');
 const email = dialog.querySelector('[data-quote-email]');
 const whatsapp = dialog.querySelector('[data-whatsapp]');
+const quoteDetails = dialog.querySelector('[data-quote-details]');
+const detailsActions = dialog.querySelector('[data-quote-details-actions]');
+const quoteForm = dialog.querySelector('[data-quote-form]');
+const quoteSummary = dialog.querySelector('[data-quote-summary]');
+let quoteStep = 1;
 const announcement = document.querySelector('[data-announcement]');
 const quoteConfirmation = dialog.querySelector('[data-quote-confirmation]');
 let persistentStorage = true;
@@ -140,17 +145,83 @@ function updateSummary() {
   for (const count of document.querySelectorAll('[data-quote-count]')) count.textContent = total;
   for (const button of document.querySelectorAll('[data-open-quote]')) button.setAttribute('aria-label', 'Mi cotización: ' + total + (total === 1 ? ' unidad' : ' unidades'));
   empty.hidden = items.size > 0;
-  actions.hidden = items.size === 0;
-  if (whatsapp && items.size) {
-    const url = new URL('https://wa.me/' + whatsapp.dataset.phone);
-    url.searchParams.set('text', quoteMessage());
-    whatsapp.href = url;
-  }
+  actions.hidden = items.size === 0 || quoteStep !== 1;
   if (email && items.size) {
     const subject = encodeURIComponent('Solicitud de cotización | Corderaguas');
     const body = encodeURIComponent(quoteMessage().replace(/\n/g, '\r\n'));
     email.href = 'mailto:' + email.dataset.quoteEmail + '?subject=' + subject + '&body=' + body;
   }
+}
+
+function formatWhatsAppQuote(customer, selectedItems) {
+  return [
+    'Hola, quisiera solicitar una cotización:',
+    '',
+    'Cotizar a nombre de: ' + (customer.company || customer.fullName),
+    ...(customer.company ? ['Contacto: ' + customer.fullName] : []),
+    'Correo para recibir la cotización: ' + customer.email,
+    '',
+    'Equipos:',
+    ...selectedItems.map(item => '• [' + (codes.get(item.id) || item.id) + '] ' + (details.get(item.id)?.name || item.name) + ' — Cantidad: ' + item.quantity),
+    '',
+    'Gracias.',
+  ].join('\n');
+}
+
+function showQuoteStep(step) {
+  quoteStep = step;
+  list.hidden = step !== 1;
+  empty.hidden = step !== 1 || items.size > 0;
+  if (step === 2) quoteConfirmation.hidden = true;
+  actions.hidden = step !== 1 || items.size === 0;
+  if (!quoteDetails) return;
+  quoteDetails.hidden = step !== 2;
+  detailsActions.hidden = step !== 2;
+  if (step === 2) {
+    quoteSummary.replaceChildren(...Array.from(items.values(), item => {
+      const entry = document.createElement('li');
+      entry.textContent = (details.get(item.id)?.name || item.name) + ' (' + (codes.get(item.id) || item.id) + ') · Cantidad: ' + item.quantity;
+      return entry;
+    }));
+    quoteDetails.querySelector('h3').focus();
+  } else {
+    whatsapp?.focus();
+  }
+}
+
+function validateQuoteField(field) {
+  const error = document.getElementById(field.id + '-error');
+  const value = field.value.trim();
+  const message = field.required && !value ? 'Completá este campo.' : field.type === 'email' && field.validity.typeMismatch ? 'Ingresá un correo electrónico válido.' : '';
+  error.textContent = message;
+  error.hidden = !message;
+  field.setAttribute('aria-invalid', message ? 'true' : 'false');
+  return !message;
+}
+
+if (whatsapp && quoteForm) {
+  whatsapp.addEventListener('click', () => {
+    items = freshItems();
+    renderQuote();
+    if (items.size) showQuoteStep(2);
+  });
+  dialog.querySelector('[data-quote-back]').addEventListener('click', () => showQuoteStep(1));
+  for (const field of quoteForm.querySelectorAll('input')) field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true') validateQuoteField(field);
+  });
+  quoteForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = [...quoteForm.querySelectorAll('input')];
+    const valid = fields.map(validateQuoteField);
+    if (valid.includes(false)) { fields[valid.indexOf(false)].focus(); return; }
+    items = freshItems();
+    if (!items.size) { renderQuote(); showQuoteStep(1); return; }
+    const customer = Object.fromEntries(new FormData(quoteForm).entries());
+    for (const key of Object.keys(customer)) customer[key] = customer[key].trim();
+    const url = new URL('https://wa.me/' + whatsapp.dataset.phone);
+    url.searchParams.set('text', formatWhatsAppQuote(customer, [...items.values()]));
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+  });
 }
 
 function makeRow(item) {
@@ -250,6 +321,7 @@ document.addEventListener('click', event => {
     if (!add) quoteConfirmation.hidden = true;
     items = freshItems();
     renderQuote();
+    showQuoteStep(1);
     if (!dialog.open) dialog.showModal();
     closeButton.focus();
   }
