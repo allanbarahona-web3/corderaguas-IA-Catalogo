@@ -150,6 +150,8 @@ function showQuoteStep(step) {
       return entry;
     }));
     quoteDetails.querySelector('h3').focus();
+  } else if (step === 3) {
+    dialog.querySelector('#quote-success-title').focus();
   } else if (step === 1) {
     whatsapp?.focus();
   }
@@ -172,12 +174,12 @@ if (whatsapp && quoteForm) {
     if (items.size) showQuoteStep(2);
   });
   dialog.querySelector('[data-quote-back]').addEventListener('click', () => showQuoteStep(1));
-  for (const field of quoteForm.querySelectorAll('input')) field.addEventListener('input', () => {
+  for (const field of quoteForm.querySelectorAll('input, textarea')) field.addEventListener('input', () => {
     if (field.getAttribute('aria-invalid') === 'true') validateQuoteField(field);
   });
   quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const fields = [...quoteForm.querySelectorAll('input:not([name=website])')];
+    const fields = [...quoteForm.querySelectorAll('input:not([name=website]), textarea')];
     const valid = fields.map(validateQuoteField);
     if (valid.includes(false)) { fields[valid.indexOf(false)].focus(); return; }
     items = freshItems();
@@ -190,7 +192,7 @@ if (whatsapp && quoteForm) {
     const phone = event.submitter?.dataset.phone;
     const whatsAppWindow = channel === 'whatsapp' ? window.open('', '_blank') : null;
     if (whatsAppWindow) whatsAppWindow.opener = null;
-    const message = ['Hola, quisiera solicitar una cotización:', 'Nombre: ' + customer.fullName, ...(customer.company ? ['Empresa: ' + customer.company] : []), 'Correo: ' + customer.email, ...[...items.values()].map(item => '• [' + (codes.get(item.id) || item.id) + '] ' + (details.get(item.id)?.name || item.name) + ' — Cantidad: ' + item.quantity)].join('\n');
+    const message = ['Hola, quisiera solicitar una cotización:', 'Nombre: ' + customer.fullName, ...(customer.company ? ['Empresa: ' + customer.company] : []), 'Correo: ' + customer.email, ...(customer.specialRequest ? ['Solicitud especial: ' + customer.specialRequest] : []), ...[...items.values()].map(item => '• [' + (codes.get(item.id) || item.id) + '] ' + (details.get(item.id)?.name || item.name) + ' — Cantidad: ' + item.quantity)].join('\n');
     error.hidden = true; const errorWhatsApp = dialog.querySelector('[data-quote-error-whatsapp]'); const errorEmail = dialog.querySelector('[data-quote-error-email]'); if (errorWhatsApp) errorWhatsApp.hidden = true; if (errorEmail) errorEmail.hidden = true; buttons.forEach(button => { button.disabled = true; });
     try {
       const response = await fetch((dialog.dataset.apiUrl || '') + '/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...customer, channel, items: [...items.values()].map(({ id, quantity }) => ({ id, quantity })) }) });

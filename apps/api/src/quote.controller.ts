@@ -24,6 +24,7 @@ export class QuoteController {
     if (!body || typeof body !== 'object' || Array.isArray(body)) throw new HttpException('Solicitud inválida', 400);
     if (body.website) return { accepted: true };
     const field = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max && !/[\r\n\x00-\x1f]/.test(v);
+    if (body.specialRequest !== undefined && (typeof body.specialRequest !== 'string' || body.specialRequest.length > 1000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(body.specialRequest))) throw new HttpException('Solicitud inválida', 400);
     if (!['email', 'whatsapp'].includes(body.channel) || !field(body.fullName, 150) || !field(body.email, 254) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || (body.company !== '' && !field(body.company, 150)) || !Array.isArray(body.items) || body.items.length < 1 || body.items.length > 50) throw new HttpException('Solicitud inválida', 400);
     let catalog: Product[];
     try { catalog = JSON.parse(readFileSync(resolve(__dirname, '../../web/src/catalogo.json'), 'utf8')).products; } catch { throw new HttpException('Servicio no disponible', 503); }
@@ -44,7 +45,7 @@ export class QuoteController {
       if (p.photo) { try { const photo = new URL(p.photo, origin); if (photo.protocol === 'https:' && [new URL(origin).hostname, 'www.corderaguas.com'].includes(photo.hostname)) image = `<br><img src="${escapeHtml(photo.href)}" alt="" width="120">`; } catch {} }
       return `<li><a href="${escapeHtml(url)}">${escapeHtml(p.brand + ' ' + p.name)}</a> (${escapeHtml(p.sku)}) — Cantidad: ${quantity}${p.manufacturerReference ? ' — Ref. fabricante: ' + escapeHtml(p.manufacturerReference) : ''}${image}</li>`;
     }).join('');
-    const html = `<h1>Solicitud del catálogo digital de Corderaguas</h1><p>Canal elegido: ${body.channel === 'whatsapp' ? 'WhatsApp' : 'correo'}<br>Nombre: ${escapeHtml(body.fullName.trim())}<br>Correo: ${escapeHtml(body.email.trim())}<br>Empresa: ${escapeHtml(body.company.trim() || 'No indicada')}</p><ul>${rows}</ul>`;
+    const html = `<h1>Solicitud del catálogo digital de Corderaguas</h1><p>Canal elegido: ${body.channel === 'whatsapp' ? 'WhatsApp' : 'correo'}<br>Nombre: ${escapeHtml(body.fullName.trim())}<br>Correo: ${escapeHtml(body.email.trim())}<br>Empresa: ${escapeHtml(body.company.trim() || 'No indicada')}</p>${body.specialRequest?.trim() ? `<p><strong>Solicitud especial:</strong><br>${escapeHtml(body.specialRequest.trim()).replace(/\r\n|\r|\n/g, '<br>')}</p>` : ''}<ul>${rows}</ul>`;
     try {
       const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to: [to], ...(cc && cc.toLowerCase() !== to.toLowerCase() ? { cc: [cc] } : {}), reply_to: body.email.trim(), subject: 'Nueva solicitud de cotización — Catálogo digital Corderaguas', html }), signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error('send failed');
